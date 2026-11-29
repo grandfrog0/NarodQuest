@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem.LowLevel;
 using Zenject;
 
 /// <summary>
@@ -15,11 +16,13 @@ public class TakeableObject : InteractableObject, IDescriptable
 
     private PlayerBringable _bringable;
     private BringableObjectController _bringableController;
+    private LocationsContainer _locationsContainer;
 
     [Inject]
-    private void Construct(BringableObjectController bringableController)
+    private void Construct(BringableObjectController bringableController, LocationsContainer locationsContainer)
     {
         _bringableController = bringableController;
+        _locationsContainer = locationsContainer;
     }
 
     protected override void HandleInteraction(InteractionData data)
@@ -35,25 +38,33 @@ public class TakeableObject : InteractableObject, IDescriptable
 
     public List<string> GetTags()
     {
-        if (_bringableController.Current == Bringable)
+        List<string> result = new List<string>();
+
+        if (_bringableController.Current != Bringable)
         {
-            return new List<string>();
-        }
-        else
-        {
-            return new List<string>
+            result.Add(transform.position.x.ToString("0.##"));
+            result.Add(transform.position.y.ToString("0.##"));
+
+            if (!string.IsNullOrEmpty(Bringable.Location?.Id))
             {
-                transform.position.x.ToString(),
-                transform.position.y.ToString()
-            };
+                result.Add(Bringable.Location?.Id);
+            }
         }
+
+        return result;
     }
 
     public void ApplyTags(List<string> tags)
     {
-        if (tags.Count >= 2)
+        int count = tags.Count;
+        if (count >= 2)
         {
             transform.position = new Vector3(float.Parse(tags[0]), float.Parse(tags[1]));
+
+            if (count >= 3)
+            {
+                Bringable.Initialize(_locationsContainer.GetById(tags[2]));
+            }
         }
     }
 }

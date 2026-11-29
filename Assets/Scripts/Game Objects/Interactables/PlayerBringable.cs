@@ -5,7 +5,7 @@ using UnityEngine;
 /// Объект, который можно тащить и ставить
 /// </summary>
 [RequireComponent(typeof(ItemRenderer))]
-public class PlayerBringable : MonoBehaviour
+public class PlayerBringable : MonoBehaviour, ILocationRelative
 {
     public event Action<PlayerBringable> OnDrag;
     public event Action<PlayerBringable> OnDrop;
@@ -31,6 +31,11 @@ public class PlayerBringable : MonoBehaviour
             return _renderer;
         }
     }
+
+    public ILocationRelative Parent { get; private set; }
+    public Location Location => Parent != null ? Parent.Location : _ownLocation;
+    [SerializeField] private Location _ownLocation;
+
     private ItemRenderer _renderer;
 
     [SerializeField] private Vector2 _offsetHorizontal;
@@ -44,9 +49,18 @@ public class PlayerBringable : MonoBehaviour
         _defaultParent = transform.parent;
     }
 
-    public void Drag(Transform currentParent)
+    public void Initialize(Location location)
+    {
+        _ownLocation = location;
+    }
+
+    public void Drag(Transform currentParent, ILocationRelative parent)
     {
         transform.SetParent(currentParent);
+
+        Parent = parent;
+        _ownLocation = null;
+
         _collider.enabled = false;
 
         IsActive = false;
@@ -56,6 +70,9 @@ public class PlayerBringable : MonoBehaviour
     public void Drop(Vector3 dropPosition)
     {
         transform.SetParent(_defaultParent);
+
+        _ownLocation = Parent.Location;
+        Parent = null;
 
         _collider.enabled = true;
         transform.position = dropPosition;

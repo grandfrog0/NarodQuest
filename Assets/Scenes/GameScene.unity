@@ -17529,7 +17529,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8127068896405604266, guid: 916fc759f1cff3a4f95243d40bcd72f2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1567047854}
   m_SourcePrefab: {fileID: 100100000, guid: 916fc759f1cff3a4f95243d40bcd72f2, type: 3}
 --- !u!212 &241297958 stripped
 SpriteRenderer:
@@ -19754,6 +19757,7 @@ GameObject:
   - component: {fileID: 267015376}
   - component: {fileID: 267015375}
   - component: {fileID: 267015377}
+  - component: {fileID: 267015378}
   m_Layer: 6
   m_Name: Sugar
   m_TagString: Interactable
@@ -19857,6 +19861,19 @@ MonoBehaviour:
   _renderers:
   - {fileID: 80536228}
   _sortingOrders: 01000000
+--- !u!114 &267015378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267015372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a8aa2a0e1890bd47a2f04c092f87f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationRelativeObject
+  <Location>k__BackingField: {fileID: 183358243}
 --- !u!1001 &267686508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21665,6 +21682,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBringable
   _isActive: 1
+  _ownLocation: {fileID: 183358243}
   _offsetHorizontal: {x: 0, y: 0}
   _offsetVertical: {x: 0.4, y: 0}
   _offset: {x: 0, y: 1}
@@ -836753,18 +836771,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PositionMover, Assembly-CSharp
-        m_MethodName: MoveTo
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 878914933}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _onPlayerExit:
     m_PersistentCalls:
       m_Calls:
@@ -836775,18 +836781,6 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PositionMover, Assembly-CSharp
-        m_MethodName: MoveTo
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1097294971}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -842497,6 +842491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBringable
   _isActive: 1
+  _ownLocation: {fileID: 183358243}
   _offsetHorizontal: {x: 0, y: 0}
   _offsetVertical: {x: 0, y: 0}
   _offset: {x: 0, y: 1}
@@ -862256,6 +862251,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a610afd8efd62e4ca8250a9d53d588d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractablesSelector
+--- !u!114 &1567047854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560100008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a8aa2a0e1890bd47a2f04c092f87f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationRelativeObject
+  <Location>k__BackingField: {fileID: 0}
 --- !u!1001 &1567886777
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -867919,6 +867927,7 @@ GameObject:
   - component: {fileID: 1647981416}
   - component: {fileID: 1647981415}
   - component: {fileID: 1647981417}
+  - component: {fileID: 1647981418}
   m_Layer: 6
   m_Name: Cereals
   m_TagString: Interactable
@@ -868022,6 +868031,19 @@ MonoBehaviour:
   _renderers:
   - {fileID: 15412992}
   _sortingOrders: 01000000
+--- !u!114 &1647981418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1647981412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a8aa2a0e1890bd47a2f04c092f87f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationRelativeObject
+  <Location>k__BackingField: {fileID: 183358243}
 --- !u!1001 &1648110381
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -888048,6 +888070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBringable
   _isActive: 1
+  _ownLocation: {fileID: 183358243}
   _offsetHorizontal: {x: 0, y: 0}
   _offsetVertical: {x: 0, y: 0}
   _offset: {x: 0, y: 1}

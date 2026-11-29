@@ -4,37 +4,36 @@ using Zenject;
 
 public class PlayerLocationHandler : MonoBehaviour, ILocationRelative
 {
-    // TODO: переделать в просто LocationRelativeObject на игроке;
     public event Action<Location> OnChanged;
     
     private LocationsContainer _locationsContainer;
+    private LocationRelativeObject _player;
 
-    private Location _current;
-    public Location Current
+    public Location Location
     {
-        get => _current;
+        get => _player.Location;
         set
         {
-            _current = value;
-            OnChanged?.Invoke(_current);
+            _player.Location = value;
+            OnChanged?.Invoke(_player.Location);
         }
     }
 
-    public Location Location => Current;
-
     [Inject]
-    private void Construct(LocationsContainer locationsContainer, Location defaultLocation)
+    private void Construct(LocationsContainer locationsContainer, Location defaultLocation, GameObject player)
     {
         _locationsContainer = locationsContainer;
-        _current = defaultLocation;
+
+        _player = player.GetComponent<LocationRelativeObject>();
+        _player.Location = defaultLocation;
     }
 
     public void SetById(string id)
     {
-        Current = _locationsContainer.GetById(id);
+        Location = _locationsContainer.GetById(id);
     }
     public string GetId()
     {
-        return Current?.Id ?? "Default";
+        return Location?.Id ?? "Default";
     }
 }

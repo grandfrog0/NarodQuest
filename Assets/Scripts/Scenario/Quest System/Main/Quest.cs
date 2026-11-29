@@ -79,7 +79,7 @@ public class Quest : IQuest
 
         CurrentStep = stepIndex - 1;
 
-        Debug.Log($"Current step: {CurrentStep}");
+        Debug.Log($"Location step: {CurrentStep}");
     }
 
     private void Start()

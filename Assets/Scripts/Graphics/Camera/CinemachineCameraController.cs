@@ -35,7 +35,7 @@ public class CinemachineCameraController : MonoBehaviour
         _camConfiner = GetComponent<CinemachineConfiner2D>();
 
         ApplyConfig(_config);
-        OnLocationChanged(_playerLocationHandler.Current);
+        OnLocationChanged(_playerLocationHandler.Location);
     }
 
     private void Update()

@@ -46,7 +46,7 @@ public class PlayerTranslator : MonoBehaviour
 
             Vector3 playerPosition = player.position;
             player.position = _other.TargetPosition;
-            _playerLocationHandler.Current = _other.Location;
+            _playerLocationHandler.Location = _other.Location;
         }
     }
 

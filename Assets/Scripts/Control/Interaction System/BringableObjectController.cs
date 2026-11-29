@@ -10,11 +10,13 @@ public class BringableObjectController : MonoBehaviour
     [SerializeField] private float _radius = 0.5f;
     [SerializeField] private LayerMask _obstacleMask;
     private PlayerMovementController _movementController;
+    private ILocationRelative _locationRelativePlayer;
     private Vector2 _lastAxis;
 
     public void Initialize()
     {
         _movementController = GetComponent<PlayerMovementController>();
+        _locationRelativePlayer = GetComponent<ILocationRelative>();
     }
 
     public bool IsCorrectPlace(Vector3 position)
@@ -43,7 +45,7 @@ public class BringableObjectController : MonoBehaviour
 
         Current = bringable;
 
-        Current.Drag(transform);
+        Current.Drag(transform, _locationRelativePlayer);
         OnMoveAxisChanged(_movementController.Axis);
         _movementController.OnMoveAxisChanged.AddListener(OnMoveAxisChanged);
     }
