@@ -105,6 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 078408984e65dff4d8538f4c4de34151, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBringable
+  _isActive: 1
+  _ownLocation: {fileID: 0}
   _offsetHorizontal: {x: 0, y: 0}
   _offsetVertical: {x: 0, y: 0}
   _offset: {x: 0, y: 0}
@@ -253,6 +255,7 @@ GameObject:
   - component: {fileID: 4002888142507513062}
   - component: {fileID: 1908981569809329129}
   - component: {fileID: 147497628349723731}
+  - component: {fileID: 9013555795710981133}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -291,9 +294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
   config: {fileID: 11400000, guid: 443d024f590806641878d52702e534ea, type: 2}
-  _inputSource: {fileID: 0}
   _animator: {fileID: 6473892330105065611}
-  _bringableController: {fileID: 147497628349723731}
 --- !u!50 &4202754090517165681
 Rigidbody2D:
   serializedVersion: 5
@@ -426,6 +427,22 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 65
+  _itemSurfaceMask:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!114 &9013555795710981133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8127068896405604266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a8aa2a0e1890bd47a2f04c092f87f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationRelativeObject
+  <Location>k__BackingField: {fileID: 0}
 --- !u!1 &9210498681331862215
 GameObject:
   m_ObjectHideFlags: 0

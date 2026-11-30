@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Zenject;
 
 public class Quest : IQuest
@@ -127,6 +128,7 @@ public class Quest : IQuest
     {
         foreach (QuestReward reward in Info.Rewards)
         {
+            _container.Inject(reward);
             reward.Receive();
         }
 

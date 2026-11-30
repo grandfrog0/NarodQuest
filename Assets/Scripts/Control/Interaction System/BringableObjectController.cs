@@ -13,16 +13,29 @@ public class BringableObjectController : MonoBehaviour
     private ILocationRelative _locationRelativePlayer;
     private Vector2 _lastAxis;
 
+    [SerializeField] private LayerMask _itemSurfaceMask;
+
     public void Initialize()
     {
         _movementController = GetComponent<PlayerMovementController>();
         _locationRelativePlayer = GetComponent<ILocationRelative>();
     }
 
+    public ItemSurface GetSurface(Vector3 position)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 1f, _itemSurfaceMask);
+        return hit.collider?.GetComponent<ItemSurface>();
+    }
+
     public bool IsCorrectPlace(Vector3 position)
     {
+        if (GetSurface(position) != null)
+        {
+            return true;
+        }
+
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 1f, _obstacleMask);
-        return hit.collider == null || hit.collider.GetComponent<Table>();
+        return hit.collider == null;
     }
 
     public bool SwitchBring(PlayerBringable bringable, Vector3 point)

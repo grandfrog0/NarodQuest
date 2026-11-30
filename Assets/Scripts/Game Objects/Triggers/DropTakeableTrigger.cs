@@ -13,11 +13,28 @@ public class DropTakeableTrigger : MonoBehaviour, IOutlineContainer
     [SerializeField] string _targetTag = "Interactable";
     private PlayerBringable _target;
 
+    private bool _isTriggered;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag(_targetTag) && collision.TryGetComponent(out _target))
         {
             _target.OnDrop += OnTargetDrop;
+        }
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (collision.CompareTag(_targetTag))
+        {
+            Debug.Log(collision);
+            if (collision.TryGetComponent(out _target))
+            {
+                if (_target.IsDropped)
+                {
+                    OnTargetDrop(null);
+                }
+            }
         }
     }
 
@@ -27,11 +44,18 @@ public class DropTakeableTrigger : MonoBehaviour, IOutlineContainer
         {
             _target.OnDrop -= OnTargetDrop;
             _target = null;
+            _isTriggered = false;
         }
     }
 
     private void OnTargetDrop(PlayerBringable _)
     {
+        if (_isTriggered)
+        {
+            return;
+        }
+
         OnTrigger.Invoke();
+        _isTriggered = true;
     }
 }

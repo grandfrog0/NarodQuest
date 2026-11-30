@@ -7,6 +7,7 @@ public class Interactor : MonoBehaviour
     [SerializeField] private InteractionPointViewer _interactionPointViewer;
     [SerializeField] private float _selectionDistanceMultiplier = 3f;
 
+
     private JoystickController _interactJoystick;
     private InteractablesSelector _interactablesSelector;
     private OutlineController _outlineController;
@@ -136,11 +137,9 @@ public class Interactor : MonoBehaviour
 
     private bool TryInteract()
     {
-        if (_bringableObjectController.Current != null && Target is not Table)
+        if (_bringableObjectController.Current != null)
         {
-            bool result = _bringableObjectController.TryDetach(_interactionPoint, _interactionPoint == _interactablesSelector.transform.position);
-            Target = null;
-            return result;
+            Target = _bringableObjectController.Current.GetComponent<TakeableObject>();
         }
 
         if (Target != null)
@@ -154,6 +153,24 @@ public class Interactor : MonoBehaviour
                 inventoryManager: _inventoryManager,
                 bringableController: _bringableObjectController
             ));
+
+            if (Target is TakeableObject takeable)
+            {
+                ItemSurface surface = _bringableObjectController.GetSurface(_interactionPoint);
+
+                Debug.Log(surface);
+                if (surface != null)
+                {
+                    if (takeable.Bringable.IsDropped)
+                    {
+                        surface.Place(takeable.Bringable);
+                    }
+                    else
+                    {
+                        surface.Bring(takeable.Bringable);
+                    }
+                }
+            }
 
             if (Target.IsActive == false)
             {

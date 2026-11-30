@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TutorialQuest
   m_EditorClassIdentifier: Assembly-CSharp::QuestInfo
   _id: Tutorial
-  _startConditions: []
+  _conditions: []
   _steps:
   - {fileID: 11400000, guid: cecc168fff035eb4d9b6d056f3f8091a, type: 2}
   - {fileID: 11400000, guid: 5806f1c1e6b05914f8b7047d62b03197, type: 2}
@@ -23,4 +23,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 89014be219860cb47be44b172f070369, type: 2}
   - {fileID: 11400000, guid: 3de325947bb2bb64499ead33a81802b9, type: 2}
   - {fileID: 11400000, guid: 7fac9d9d6542e9741a7ed37e94594259, type: 2}
-  _endActions: []
+  _rewards:
+  - {fileID: 11400000, guid: f4088131bf497e44888febb83d70ce24, type: 2}

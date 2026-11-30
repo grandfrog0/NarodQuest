@@ -5,7 +5,7 @@ using UnityEngine;
 /// Объект, который можно тащить и ставить
 /// </summary>
 [RequireComponent(typeof(ItemRenderer))]
-public class PlayerBringable : MonoBehaviour, ILocationRelative
+public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
 {
     public event Action<PlayerBringable> OnDrag;
     public event Action<PlayerBringable> OnDrop;
@@ -32,6 +32,7 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative
         }
     }
 
+    public bool IsDropped => Parent == null;
     public ILocationRelative Parent { get; private set; }
     public Location Location => Parent != null ? Parent.Location : _ownLocation;
     [SerializeField] private Location _ownLocation;
@@ -84,5 +85,10 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative
 
         IsActive = true;
         OnDrop?.Invoke(this);
+    }
+
+    public void SetParent(Transform parent)
+    {
+        transform.SetParent(parent);
     }
 }

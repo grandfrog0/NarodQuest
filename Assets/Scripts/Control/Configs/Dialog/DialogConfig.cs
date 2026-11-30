@@ -6,8 +6,4 @@ using UnityEngine;
 public class DialogConfig : ScriptableObject
 {
     public List<LogSerializable> dialog;
-    [SerializeField] private DialogConfig _nextDialogDefault = null;
-
-    public DialogConfig NextDialog => OverrideConfig ?? _nextDialogDefault;
-    public DialogConfig OverrideConfig { get; set; }
 }

@@ -15,5 +15,9 @@ MonoBehaviour:
   _id: Granny
   _conditions: []
   _steps:
+  - {fileID: 11400000, guid: 3bfcbd08b3476184a813c833534a147a, type: 2}
   - {fileID: 11400000, guid: d0e549ce8518eea4fbbb206edfe47568, type: 2}
-  _rewards: []
+  - {fileID: 11400000, guid: a547d9e82ef7a7b419240a3f69b16ed4, type: 2}
+  - {fileID: 11400000, guid: fc19a58c9048e234999543048f445eb4, type: 2}
+  _rewards:
+  - {fileID: 11400000, guid: 17f5a5e442cfc814e9e2564ac4a911e5, type: 2}

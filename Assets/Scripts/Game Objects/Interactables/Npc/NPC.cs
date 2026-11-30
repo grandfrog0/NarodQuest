@@ -13,12 +13,16 @@ public class NPC : InteractableObject, IDescriptable
 
     public int Id => this.GetId();
 
+    public override bool IsActive { get => base.IsActive && _dialog != null; set => base.IsActive = value; }
+
     private DialogManager _dialogManager;
+    private DialogsContainer _dialogsContainer;
 
     [Inject]
-    private void Construct(DialogManager dialogManager)
+    private void Construct(DialogManager dialogManager, DialogsContainer dialogsContainer)
     {
         _dialogManager = dialogManager;
+        _dialogsContainer = dialogsContainer;
     }
 
     protected override void HandleInteraction(InteractionData data)
@@ -29,8 +33,7 @@ public class NPC : InteractableObject, IDescriptable
 
         void OnDialogEnd()
         {
-            _dialog = _dialog?.NextDialog;
-            IsActive = _dialog != null;
+            _dialog = null;
 
             _dialogManager.OnDialogComplete.RemoveListener(OnDialogEnd);
             OnDialogComplete?.Invoke();
@@ -46,7 +49,7 @@ public class NPC : InteractableObject, IDescriptable
 
         return new List<string>()
         {
-            _dialog.name
+            _dialogsContainer.GetId(_dialog).ToString()
         };
     }
 
@@ -54,12 +57,7 @@ public class NPC : InteractableObject, IDescriptable
     {
         if (tags.Count > 0)
         {
-            while (_dialog != null && _dialog.name != tags[0])
-            {
-                _dialog = _dialog.NextDialog;
-            }
+            _dialog = _dialogsContainer.GetById(int.Parse(tags[0]));
         }
-
-        IsActive = _dialog != null;
     }
 }

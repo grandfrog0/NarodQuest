@@ -13,8 +13,6 @@ public class GameInstaller : MonoInstaller
     [SerializeField] private SaveManager _saveManager;
     [SerializeField] private StateSaver _stateSaver;
     [SerializeField] private TransitionManager _transitionManager;
-    [SerializeField] private DialogManager _dialogManager;
-    [SerializeField] private DialogWindowManager _dialogWindowManager;
 
     [Header("Registrators")]
     [SerializeField] private CameraConstraintsRegistrator _cameraConstraintsRegistrator;
@@ -44,8 +42,6 @@ public class GameInstaller : MonoInstaller
         Container.BindInstance(_saveManager);
         Container.BindInstance(_stateSaver);
         Container.BindInstance(_transitionManager);
-        Container.BindInstance(_dialogManager);
-        Container.BindInstance(_dialogWindowManager);
 
         // Registrators
         Container.Bind<TaggedObjectsContainer>().AsSingle();

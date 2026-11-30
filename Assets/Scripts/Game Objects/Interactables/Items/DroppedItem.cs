@@ -3,10 +3,10 @@ using UnityEditor.Build;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class DroppedItem : InteractableObject
+public class DroppedItem : InteractableObject, IItem
 {
-    public event Action<ItemCountPair> OnPicked;
-    public event Action<ItemCountPair> OnUnpicked;
+    public event EventHandler<ItemCountPair> OnPicked;
+    public event EventHandler<ItemCountPair> OnUnpicked;
 
     [SerializeField] private SpriteRenderer _renderer;
     [SerializeField] private ItemCountPair _drop;
@@ -22,7 +22,6 @@ public class DroppedItem : InteractableObject
         }
         
         _renderer.sprite = item.Item.Icon;
-        //OnPicked += x => FindAnyObjectByType<InventoryManager>().Add(x.Item, x.Count);
 
         IsPicked = false;
     }
@@ -60,7 +59,7 @@ public class DroppedItem : InteractableObject
         IsPicked = true;
 
         pickAction?.Invoke(_drop.Item, _drop.Count);
-        OnPicked?.Invoke(_drop);
+        OnPicked?.Invoke(this, _drop);
 
         gameObject.SetActive(false);
 
@@ -73,7 +72,7 @@ public class DroppedItem : InteractableObject
         gameObject.SetActive(true);
 
         unpickAction?.Invoke(_drop.Item, _drop.Count);
-        OnUnpicked?.Invoke(_drop);
+        OnUnpicked?.Invoke(this, _drop);
     }
 
     private void Start()
@@ -84,5 +83,10 @@ public class DroppedItem : InteractableObject
     protected override void HandleInteraction(InteractionData data)
     {
         TryPickUp(data.InventoryManager.Add);
+    }
+
+    public void SetParent(Transform parent)
+    {
+        transform.SetParent(parent);
     }
 }

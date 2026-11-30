@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ee7ab044881f3344a9b2900795bb0dd, type: 3}
+  m_Name: MilkmaidQuest
+  m_EditorClassIdentifier: Assembly-CSharp::QuestInfo
+  _id: Milkmaid
+  _conditions: []
+  _steps:
+  - {fileID: 11400000, guid: fa33c46bd710afc4bb67e6980f225a6f, type: 2}
+  - {fileID: 11400000, guid: 8ee2e3d13dea9394f99e8956f43761fc, type: 2}
+  _rewards: []

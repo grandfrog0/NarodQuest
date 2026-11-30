@@ -33,3 +33,24 @@ public abstract class RequireTargetQuestStep<T1, T2> : QuestStep where T1 : Comp
         HintService = hintService;
     }
 }
+
+public abstract class RequireTargetsQuestStep<T> : QuestStep where T : Component
+{
+    [SerializeField] private string[] _targetsTags;
+
+    protected T[] Targets { get; private set; }
+    protected HintService HintService { get; private set; }
+
+    [Inject]
+    private void Construct(TaggedObjectsContainer container, HintService hintService)
+    {
+	Targets = new T[_targetsTags.Length];
+
+	for (int i = 0; i < _targetsTags.Length; i++)
+	{
+	    Targets[i] = container.Get<T>(_targetsTags[i]);
+	}
+
+        HintService = hintService;
+    }
+}

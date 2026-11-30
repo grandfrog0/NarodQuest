@@ -21,7 +21,7 @@ public class PickItemQuestStep : RequireTargetQuestStep<DroppedItem>
         HintService.Mark(Target);
     }
 
-    private void OnPicked(ItemCountPair _)
+    private void OnPicked(object sender, ItemCountPair e)
     {
         HintService.Unmark(Target);
         Target.OnPicked -= OnPicked;

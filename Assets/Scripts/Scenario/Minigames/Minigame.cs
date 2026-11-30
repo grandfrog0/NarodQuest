@@ -1,9 +1,23 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class Minigame : MonoBehaviour, IDescriptable
+public abstract class Minigame : MonoBehaviour, IMinigame, IDescriptable
 {
-    public bool IsCompleted { get; set; }
+    public event Action OnCompleted;
+    public bool IsCompleted
+    {
+        get => _isCompleted;
+        set
+        {
+            if (_isCompleted != value)
+            {
+                _isCompleted = value;
+                OnCompleted?.Invoke();
+            }
+        }
+    }
+    private bool _isCompleted;
     public int Id => this.GetId();
 
     public virtual List<string> GetTags()
