@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: MoleHoleConfig
   m_EditorClassIdentifier: Assembly-CSharp::MoleHoleConfig
   <HolePeriodRange>k__BackingField: {x: 3, y: 10}
-  <MolePeriodRange>k__BackingField: {x: 1, y: 6}
-  <CoverProbability>k__BackingField: 0.2
+  <MolePeriodRange>k__BackingField: {x: 0.5, y: 3}
+  <CoveredPeriodRange>k__BackingField: {x: 0.5, y: 3}
+  <CoverProbability>k__BackingField: 0.5

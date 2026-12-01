@@ -39,6 +39,13 @@ public class HoleMoleHoleState : IMoleHoleState
 
         yield return new WaitForSeconds(period);
 
-        _moleHole.SetState(_moleHole.MoleState);
+        if (Random.value <= _config.CoverProbability)
+        {
+            _moleHole.SetState(_moleHole.CoveredState);
+        }
+        else
+        {
+            _moleHole.SetState(_moleHole.MoleState);
+        }
     }
 }

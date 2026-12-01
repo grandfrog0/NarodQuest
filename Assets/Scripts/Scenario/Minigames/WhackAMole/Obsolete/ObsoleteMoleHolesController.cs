@@ -53,7 +53,7 @@ public class ObsoleteMoleHolesController : Minigame
         }
     }
 
-    public void StartMinigame()
+    public override void StartMinigame()
     {
         if (IsCompleted && _isWon)
         {
@@ -197,5 +197,15 @@ public class ObsoleteMoleHolesController : Minigame
                 }
                 break;
         }
+    }
+
+    public void FinishMinigame()
+    {
+        throw new NotImplementedException();
+    }
+
+    public override void Dispose()
+    {
+        throw new NotImplementedException();
     }
 }

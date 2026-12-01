@@ -49,8 +49,6 @@ public class InputSystemManager : IInitializable, IDisposable
 
     public void Dispose()
     {
-        _inputSystem.Disable();
-
         _inputSystem.UI.Touch.started -= OnTouchStarted;
         _inputSystem.UI.Touch.canceled -= OnTouchCanceled;
 
@@ -61,6 +59,8 @@ public class InputSystemManager : IInitializable, IDisposable
 
         _inputSystem.Player.Move.performed -= OnMovePerformed;
         _inputSystem.Player.Move.canceled -= OnMoveCancelled;
+
+        _inputSystem.Disable();
     }
 
     private void OnMovePerformed(InputAction.CallbackContext context)

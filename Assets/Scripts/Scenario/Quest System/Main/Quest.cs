@@ -26,7 +26,6 @@ public class Quest : IQuest
         private set
         {
             _state = value;
-            Debug.Log($"Quest state: {_state}");
         }
     }
 
@@ -74,13 +73,9 @@ public class Quest : IQuest
 
             _container.Inject(step);
             step.Skip();
-
-            Debug.Log($"Step {CurrentStep} skipped");
         }
 
         CurrentStep = stepIndex - 1;
-
-        Debug.Log($"Location step: {CurrentStep}");
     }
 
     private void Start()
@@ -105,8 +100,6 @@ public class Quest : IQuest
         _container.Inject(step);
         step.Start();
         step.OnFinish += OnStepFinish;
-
-        Debug.Log($"Step {CurrentStep} started");
     }
 
     private void OnStepFinish(object sender, EventArgs e)

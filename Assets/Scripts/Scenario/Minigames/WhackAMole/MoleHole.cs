@@ -4,10 +4,9 @@ using UnityEngine;
 public class MoleHole : InteractableObject, IMoleHole
 {
     public event EventHandler OnWhacked;
-    public event EventHandler OnCovered;
+    private MoleHoleConfig _config;
 
     [SerializeField] private Animator _animator;
-    [SerializeField] private MoleHoleConfig _config;
     private Collider2D _collider;
 
     public override bool IsActive
@@ -29,27 +28,33 @@ public class MoleHole : InteractableObject, IMoleHole
             _state?.Finish();
 
             _state = value;
-            _state.Start(this);
+            _state?.Start(this);
         }
     }
 
+    public IMoleHoleState DefaultState => new DefaultMoleHoleState();
     public IMoleHoleState HoleState => new HoleMoleHoleState(_config);
     public IMoleHoleState MoleState => new MoleMoleHoleState(_config);
-    public IMoleHoleState CoveredState => new CoveredMoleHoleState();
+    public IMoleHoleState CoveredState => new CoveredMoleHoleState(_config);
     public IMoleHoleState WhackedState => new WhackedMoleHoleState();
 
-    private void Start()
+    private void Awake()
     {
-        Initialize(_config);
+        _collider = GetComponent<Collider2D>();
+        SetState(DefaultState);
     }
 
     public void Initialize(MoleHoleConfig config)
     {
-        _collider = GetComponent<Collider2D>();
         _config = config;
 
         IsActive = true;
         SetState(HoleState);
+    }
+
+    public void Dispose()
+    {
+        SetState(DefaultState);
     }
 
     public void SetState(IMoleHoleState state)
@@ -63,32 +68,41 @@ public class MoleHole : InteractableObject, IMoleHole
         {
             _state.HandleAttack(weapon);
         }
-        catch
+        catch (Exception ex)
         {
-            Debug.LogWarning("Удар по лопате! (Лопаты пока нет)");
+            Debug.LogWarning($"Удар по лопате! (Лопаты пока нет): {ex}");
         }
+    }
+
+    public void ResetHole()
+    {
+        _animator.SetTrigger("Reset");
     }
 
     public void ShowMole()
     {
         IsActive = true;
-        _animator.Play("ShowMole");
+        _animator.SetTrigger("ShowMole");
     }
 
     public void HideMole()
     {
-        _animator.Play("HideMole");
+        _animator.SetTrigger("HideMole");
     }
 
     public void Cover()
     {
-        _animator.Play("Cover");
-        OnCovered?.Invoke(this, EventArgs.Empty);
+        _animator.SetTrigger("Cover");
+    }
+
+    public void Uncover()
+    {
+        _animator.SetTrigger("Uncover");
     }
 
     public void Whack()
     {
-        _animator.Play("Whack");
+        _animator.SetTrigger("Whack");
 
         IsActive = false;
         OnWhacked?.Invoke(this, EventArgs.Empty);
@@ -99,15 +113,3 @@ public class MoleHole : InteractableObject, IMoleHole
         HandleAttack(data.Inventory.SelectedItem as IDurable);
     }
 }
-
-/*
- class MoleHolesContainer is 
-    event OnHolesWhacked;
-    property Holes;
-    method Initialize(Config);
-
-class WhackAMoleMinigame inherits Minigame is
-    property MoleHolesContainer;
-    void Start(); -- Вызов инициализации всего контейнера.
-    void Complete();
- */

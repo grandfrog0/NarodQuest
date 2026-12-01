@@ -20,6 +20,13 @@ public abstract class Minigame : MonoBehaviour, IMinigame, IDescriptable
     private bool _isCompleted;
     public int Id => this.GetId();
 
+    public abstract void StartMinigame();
+    public abstract void Dispose();
+    protected void Complete()
+    {
+        OnCompleted?.Invoke();
+    }
+
     public virtual List<string> GetTags()
     {
         return new List<string>

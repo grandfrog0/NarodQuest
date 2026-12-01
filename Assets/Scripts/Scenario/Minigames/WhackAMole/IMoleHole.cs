@@ -5,7 +5,6 @@ using UnityEngine;
 public interface IMoleHole
 {
     event EventHandler OnWhacked;
-    event EventHandler OnCovered;
 
     IMoleHoleState HoleState { get; }
     IMoleHoleState MoleState { get; }
@@ -14,9 +13,11 @@ public interface IMoleHole
 
     void SetState(IMoleHoleState state);
     void HandleAttack(IDurable weapon);
+    void ResetHole();
     void ShowMole();
     void HideMole();
     void Cover();
+    void Uncover();
     void Whack();
 
     Coroutine StartCoroutine(IEnumerator enumerator);
