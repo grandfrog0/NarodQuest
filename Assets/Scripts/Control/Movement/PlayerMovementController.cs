@@ -71,5 +71,7 @@ public class PlayerMovementController : MonoBehaviour
         {
             Axis = axis;
         }
+
+        _animator.SetFloat("SpeedMultiplier", Speed / config.Speed);
     }
 }
