@@ -15,3 +15,4 @@ MonoBehaviour:
   _quests:
   - {fileID: 11400000, guid: 82ff0c0b839f37848a58e46261af9333, type: 2}
   - {fileID: 11400000, guid: 1b42caaea487bdf458c339ce75c80a9e, type: 2}
+  - {fileID: 11400000, guid: b614a6976c61ee74abdbcc9798cdfeb1, type: 2}

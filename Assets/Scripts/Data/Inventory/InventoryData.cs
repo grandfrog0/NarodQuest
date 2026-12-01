@@ -8,6 +8,8 @@ public class InventoryData : IEnumerable<ItemCountPair>
 {
     public List<ItemCountPair> Items = new();
     public int SelectedIndex = -1;
+    public ItemCountPair Selected => (SelectedIndex >= 0 && SelectedIndex < Items.Count) ? Items[SelectedIndex] : null;
+    public Item SelectedItem => Selected?.Item;
 
     public InventorySerializable CreateSerializable()
     {
