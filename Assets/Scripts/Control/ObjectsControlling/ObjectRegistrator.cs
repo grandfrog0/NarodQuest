@@ -14,6 +14,7 @@ public class ObjectRegistrator : MonoBehaviour
 
     [Header("Other")]
     [SerializeField] private List<Minigame> _minigames;
+    [SerializeField] private List<ItemSurface> _itemSurfaces;
     [SerializeField] private List<GameObject> _misc;
 
     private List<GameObject> Registrated
@@ -28,6 +29,7 @@ public class ObjectRegistrator : MonoBehaviour
                 _registrated.AddRange(_npc.Select(x => x.gameObject));
                 _registrated.AddRange(_otherInteractables.Select(x => x.gameObject));
                 _registrated.AddRange(_minigames.Select(x => x.gameObject));
+                _registrated.AddRange(_itemSurfaces.Select(x => x.gameObject));
                 _registrated.AddRange(_misc);
             }
 

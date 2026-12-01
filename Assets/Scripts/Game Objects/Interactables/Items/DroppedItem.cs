@@ -14,6 +14,8 @@ public class DroppedItem : InteractableObject, IItem
     public bool IsPicked { get; private set; }
     public override bool IsActive { get => base.IsActive && !IsPicked; set => base.IsActive = value; }
 
+    public int Id => this.GetId();
+
     public void Initialize(ItemCountPair item)
     {
         if (_renderer == null)

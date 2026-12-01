@@ -2,12 +2,22 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Zenject;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
-public class ItemSurface : MonoBehaviour
+public class ItemSurface : MonoBehaviour, IDescriptable
 {
     [SerializeField] private Transform _itemsParent;
     [SerializeField] private List<GameObject> _startItems;
     private List<IItem> _items = new();
+
+    private ObjectRegistrator _objectRegistrator;
+
+    [Inject]
+    private void Construct(ObjectRegistrator objectRegistrator)
+    {
+        _objectRegistrator = objectRegistrator;
+    }
 
     private void Start()
     {
@@ -17,14 +27,47 @@ public class ItemSurface : MonoBehaviour
         }
     }
 
-    public void Place(IItem item)
+    public bool Place(IItem item)
     {
+        if (_items.Contains(item))
+        {
+            return false;
+        }
+
         item.SetParent(_itemsParent);
         _items.Add(item);
+        return true;
     }
 
-    public void Bring(IItem item)
+    public bool Bring(IItem item)
     {
-        _items.Remove(item);
+        return _items.Remove(item);
+    }
+
+    public List<string> GetTags()
+    {
+        return _items.Select(x => x.Id.ToString()).ToList();
+    }
+
+    public void ApplyTags(List<string> tags)
+    {
+        foreach (string tag in tags)
+        {
+            if (!int.TryParse(tag, out int itemId))
+            {
+                Debug.LogError("Wrong item id format.", this);
+                continue;
+            }
+
+            IItem item = _objectRegistrator.Get(itemId)?.GetComponent<IItem>();
+
+            if (item == null)
+            {
+                Debug.LogError("Item cannot be null.", this);
+                continue;
+            }
+
+            Place(item);
+        }
     }
 }

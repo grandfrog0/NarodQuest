@@ -13086,6 +13086,10 @@ MonoBehaviour:
   - {fileID: 402675392}
   _minigames:
   - {fileID: 156638875}
+  _itemSurfaces:
+  - {fileID: 387581703}
+  - {fileID: 179198951}
+  - {fileID: 1579341120}
   _misc:
   - {fileID: 1560100008}
   - {fileID: 311226101}
@@ -13495,6 +13499,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6772711913401337829, guid: 73a971e6485532a429cf07b360239503, type: 3}
   m_PrefabInstance: {fileID: 178508643}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &179198951 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7846305938757895400, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
+  m_PrefabInstance: {fileID: 899637641}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b253a07f814a2a343a1cec977fe83d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSurface
 --- !u!1001 &183309638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28900,6 +28915,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1133054076514658866, guid: 5560280b1a0bfd543a03dc1929bcd86f, type: 3}
   m_PrefabInstance: {fileID: 387181324}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &387581703 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7846305938757895400, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
+  m_PrefabInstance: {fileID: 942522417}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b253a07f814a2a343a1cec977fe83d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSurface
 --- !u!1001 &388742976
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29670,7 +29696,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4010676828229669364, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_Name
-      value: Bench Surface
+      value: Bench
       objectReference: {fileID: 0}
     - target: {fileID: 4343192164187661974, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_Sprite
@@ -29739,6 +29765,10 @@ PrefabInstance:
     - target: {fileID: 7622913297299040353, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8543270771878424084, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
+      propertyPath: m_Name
+      value: Bench Surface
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -173049,7 +173079,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4010676828229669364, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_Name
-      value: Furnace Surface
+      value: Furnace
       objectReference: {fileID: 0}
     - target: {fileID: 4343192164187661974, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_Sprite
@@ -173130,6 +173160,10 @@ PrefabInstance:
     - target: {fileID: 7622913297299040353, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8543270771878424084, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
+      propertyPath: m_Name
+      value: Furnace Surface
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -177042,7 +177076,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4010676828229669364, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_Name
-      value: Table Surface
+      value: Table
       objectReference: {fileID: 0}
     - target: {fileID: 7622913297299040353, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
       propertyPath: m_LocalPosition.x
@@ -177100,6 +177134,10 @@ PrefabInstance:
       propertyPath: '_startItems.Array.data[2]'
       value: 
       objectReference: {fileID: 1647981412}
+    - target: {fileID: 8543270771878424084, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
+      propertyPath: m_Name
+      value: Table Surface
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -863327,6 +863365,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1579341120 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7846305938757895400, guid: 446de47d7e1c36647b61f2a79d4407af, type: 3}
+  m_PrefabInstance: {fileID: 398337731}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b253a07f814a2a343a1cec977fe83d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSurface
 --- !u!1001 &1581957621
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -35,6 +35,9 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
     public bool IsDropped => Parent == null;
     public ILocationRelative Parent { get; private set; }
     public Location Location => Parent != null ? Parent.Location : _ownLocation;
+
+    public int Id => this.GetId();
+
     [SerializeField] private Location _ownLocation;
 
     private ItemRenderer _renderer;
