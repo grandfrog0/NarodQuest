@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using Zenject;
@@ -11,6 +12,9 @@ public class PlayerMovementController : MonoBehaviour
 
     private Rigidbody2D _rigidbody;
     private BringableObjectController _bringableController;
+
+    private HashSet<MovementBlocker> _movementBlockers = new();
+    public bool CanMove => _movementBlockers.Count == 0;
 
     public float Speed => config.Speed * (_bringableController.HasObject ? config.WeightKoefficient : 1f);
 
@@ -48,8 +52,23 @@ public class PlayerMovementController : MonoBehaviour
         });
     }
 
+    public void AddBlocker(MovementBlocker movementBlocker)
+    {
+        _movementBlockers.Add(movementBlocker);
+    }
+
+    public void RemoveBlocker(MovementBlocker movementBlocker)
+    {
+        _movementBlockers.Remove(movementBlocker);
+    }
+
     public void Move(Vector2 direction)
     {
+        if (!CanMove)
+        {
+            return;
+        }
+
         Vector2 totalMovement = direction.normalized * Speed * Time.fixedDeltaTime;
         Vector2 totalPosition = totalMovement + _rigidbody.position;
         _rigidbody.MovePosition(totalPosition);
