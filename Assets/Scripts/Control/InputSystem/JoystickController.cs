@@ -1,11 +1,8 @@
 using System;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using Zenject;
 
-public class JoystickController : MonoBehaviour, IDragHandler, IEndDragHandler, IPointerClickHandler
+public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     public event Action OnDragStart;
     public event Action OnPerformed;

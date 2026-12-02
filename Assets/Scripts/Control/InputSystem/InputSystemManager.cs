@@ -4,10 +4,16 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using Zenject;
 
-public class InputSystemManager : IInitializable, IDisposable
+public class InputSystemManager : IJoystickInput, IInitializable, IDisposable
 {
     public UnityEvent<Vector2> OnTouchAtPosition { get; } = new();
     public UnityEvent OnTouch { get; } = new();
+
+    public event Action<Vector2> OnDragging { add { } remove { } }
+    public event Action OnDragStart { add { } remove { } }
+    public event Action OnCancelled;
+    public event Action OnPerformed { add { } remove { } }
+    public event Action OnClick;
 
     public Vector2 PositionDelta { get; private set; }
     public Vector2 CurrentTouchPosition { get; private set; }
@@ -82,11 +88,13 @@ public class InputSystemManager : IInitializable, IDisposable
     private void OnTouchStarted(InputAction.CallbackContext context)
     {
         IsTouching = true;
+        OnClick?.Invoke();
     }
 
     private void OnTouchCanceled(InputAction.CallbackContext context)
     {
         IsTouching = false;
+        OnCancelled?.Invoke();
     }
 
     private void OnAttackCanceled(InputAction.CallbackContext context)

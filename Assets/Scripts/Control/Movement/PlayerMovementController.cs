@@ -13,7 +13,7 @@ public class PlayerMovementController : MonoBehaviour
     private Rigidbody2D _rigidbody;
     private BringableObjectController _bringableController;
 
-    private HashSet<MovementBlocker> _movementBlockers = new();
+    private HashSet<Blocker> _movementBlockers = new();
     public bool CanMove => _movementBlockers.Count == 0;
 
     public float Speed => config.Speed * (_bringableController.HasObject ? config.WeightKoefficient : 1f);
@@ -52,12 +52,12 @@ public class PlayerMovementController : MonoBehaviour
         });
     }
 
-    public void AddBlocker(MovementBlocker movementBlocker)
+    public void AddBlocker(Blocker movementBlocker)
     {
         _movementBlockers.Add(movementBlocker);
     }
 
-    public void RemoveBlocker(MovementBlocker movementBlocker)
+    public void RemoveBlocker(Blocker movementBlocker)
     {
         _movementBlockers.Remove(movementBlocker);
     }

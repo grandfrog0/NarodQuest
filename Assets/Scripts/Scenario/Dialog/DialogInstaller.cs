@@ -15,6 +15,6 @@ public class DialogInstaller : MonoInstaller
 
         Container.BindInstance(_dialogsContainer);
 
-        Container.BindInterfacesAndSelfTo<DialogMovementBlocker>().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<DialogBlocker>().AsSingle().NonLazy();
     }
 }

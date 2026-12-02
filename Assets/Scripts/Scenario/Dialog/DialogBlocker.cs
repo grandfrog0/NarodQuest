@@ -1,17 +1,20 @@
 using System;
+using TMPro.EditorUtilities;
 using UnityEngine;
 using Zenject;
 
-public class DialogMovementBlocker : MovementBlocker, IInitializable, IDisposable
+public class DialogBlocker : Blocker, IInitializable, IDisposable
 {
     private DialogManager _dialogManager;
     private PlayerMovementController _playerMovementController;
+    private Interactor _interactor;
 
     [Inject]
-    public DialogMovementBlocker(DialogManager dialogManager, GameObject player)
+    public DialogBlocker(DialogManager dialogManager, GameObject player, Interactor interactor)
     {
         _dialogManager = dialogManager;
         _playerMovementController = player.GetComponent<PlayerMovementController>();
+        _interactor = interactor;
     }
 
     public void Initialize()
@@ -29,10 +32,12 @@ public class DialogMovementBlocker : MovementBlocker, IInitializable, IDisposabl
     private void OnDialogStart()
     {
         _playerMovementController.AddBlocker(this);
+        _interactor.AddBlocker(this);
     }
 
     private void OnDialogComplete()
     {
         _playerMovementController.RemoveBlocker(this);
+        _interactor.RemoveBlocker(this);
     }
 }

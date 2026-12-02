@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Zenject;
@@ -8,7 +9,6 @@ public class Interactor : MonoBehaviour
     [SerializeField] private float _selectionDistanceMultiplier = 3f;
 
 
-    private JoystickController _interactJoystick;
     private InteractablesSelector _interactablesSelector;
     private OutlineController _outlineController;
     private BringableObjectController _bringableObjectController;
@@ -40,16 +40,25 @@ public class Interactor : MonoBehaviour
     }
     private Vector3 _interactionPoint;
 
+    private HashSet<Blocker> _blockers = new();
+    public bool CanInteract => _blockers.Count == 0;
+
+    private HashSet<IJoystickInput> _inputs = new();
+
     [Inject]
     private void Construct(
         JoystickController interactJoystick, 
+        InputSystemManager inputSystemManager, 
         InteractablesSelector interactableSelector, 
         OutlineController outlineController, 
         BringableObjectController bringableController,
         InventoryData inventory,
         InventoryManager inventoryManager)
     {
-        _interactJoystick = interactJoystick;
+        _inputs.Clear();
+        _inputs.Add(interactJoystick);
+        _inputs.Add(inputSystemManager);
+
         _interactablesSelector = interactableSelector;
         _outlineController = outlineController;
         _bringableObjectController = bringableController;
@@ -60,11 +69,28 @@ public class Interactor : MonoBehaviour
 
     private void Start()
     {
-        _interactJoystick.OnDragging += OnPointerMove;
-        _interactJoystick.OnDragStart += OnPointerDragStart;
-        _interactJoystick.OnCancelled += OnPointerCancelled;
-        _interactJoystick.OnPerformed += OnPointerPerformed;
-        _interactJoystick.OnClick += OnPointerClick;
+        foreach (IJoystickInput input in _inputs)
+        {
+            Subscribe(input);
+        }
+    }
+
+    private void Subscribe(IJoystickInput input)
+    {
+        input.OnDragging += OnPointerMove;
+        input.OnDragStart += OnPointerDragStart;
+        input.OnCancelled += OnPointerCancelled;
+        input.OnPerformed += OnPointerPerformed;
+        input.OnClick += OnPointerClick;
+    }
+
+    private void Unsubscribe(IJoystickInput input)
+    {
+        input.OnDragging -= OnPointerMove;
+        input.OnDragStart -= OnPointerDragStart;
+        input.OnCancelled -= OnPointerCancelled;
+        input.OnPerformed -= OnPointerPerformed;
+        input.OnClick -= OnPointerClick;
     }
 
     private void Update()
@@ -72,12 +98,25 @@ public class Interactor : MonoBehaviour
         HandleNearest();
     }
 
+    public void AddBlocker(Blocker blocker)
+    {
+        _blockers.Add(blocker);
+    }
+    
+    public void RemoveBlocker(Blocker blocker)
+    {
+        _blockers.Remove(blocker);
+    }
+
     /// <summary>
     /// Джойстик схвачен, показываем область выбора объектов
     /// </summary>
     public void OnPointerDragStart()
     {
-        _interactionPointViewer.gameObject.SetActive(true);
+        if (CanInteract)
+        {
+            _interactionPointViewer.gameObject.SetActive(true);
+        }
     }
 
     /// <summary>
@@ -86,9 +125,11 @@ public class Interactor : MonoBehaviour
     /// <param name="direction"></param>
     public void OnPointerMove(Vector2 direction)
     {
-        _interactionPoint = _interactablesSelector.transform.position + (Vector3)direction * _selectionDistanceMultiplier;
-
-        _interactionPointViewer.transform.position = _interactionPoint;
+        if (CanInteract)
+        {
+            _interactionPoint = _interactablesSelector.transform.position + (Vector3)direction * _selectionDistanceMultiplier;
+            _interactionPointViewer.transform.position = _interactionPoint;
+        }
     }
 
     /// <summary>
@@ -96,7 +137,11 @@ public class Interactor : MonoBehaviour
     /// </summary>
     public void OnPointerPerformed()
     {
-        TryInteract();
+        if (CanInteract)
+        {
+            TryInteract();
+        }
+
 
         _interactionPoint = _interactablesSelector.transform.position;
         _interactionPointViewer.gameObject.SetActive(false);
@@ -107,9 +152,11 @@ public class Interactor : MonoBehaviour
     /// </summary>
     public void OnPointerClick()
     {
-        _interactionPoint = _interactablesSelector.transform.position;
-
-        TryInteract();
+        if (CanInteract)
+        {
+            _interactionPoint = _interactablesSelector.transform.position;
+            TryInteract();
+        }
         _interactionPointViewer.gameObject.SetActive(false);
     }
 
@@ -126,6 +173,11 @@ public class Interactor : MonoBehaviour
 
     private void HandleNearest()
     {
+        if (!CanInteract)
+        {
+            return;
+        }
+
         Target = _interactablesSelector.Targets.OrderBy(x => Vector2.Distance(_interactionPoint, x.transform.position)).FirstOrDefault();
 
         if (_bringableObjectController.Current != null)
@@ -137,6 +189,11 @@ public class Interactor : MonoBehaviour
 
     private bool TryInteract()
     {
+        if (!CanInteract)
+        {
+            return false;
+        }
+
         if (_bringableObjectController.Current != null)
         {
             Target = _bringableObjectController.Current.GetComponent<TakeableObject>();
@@ -158,7 +215,6 @@ public class Interactor : MonoBehaviour
             {
                 ItemSurface surface = _bringableObjectController.GetSurface(_interactionPoint);
 
-                Debug.Log(surface);
                 if (surface != null)
                 {
                     if (takeable.Bringable.IsDropped)
@@ -187,10 +243,9 @@ public class Interactor : MonoBehaviour
 
     private void OnDestroy()
     {
-        _interactJoystick.OnDragging -= OnPointerMove;
-        _interactJoystick.OnDragStart -= OnPointerDragStart;
-        _interactJoystick.OnCancelled -= OnPointerCancelled;
-        _interactJoystick.OnPerformed -= OnPointerPerformed;
-        _interactJoystick.OnClick -= OnPointerClick;
+        foreach (IJoystickInput input in _inputs)
+        {
+            Unsubscribe(input);
+        }
     }
 }

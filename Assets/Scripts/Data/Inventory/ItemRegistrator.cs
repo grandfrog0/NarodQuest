@@ -19,6 +19,12 @@ public class ItemRegistrator : ScriptableObject
 
     public Item GetByName(string name)
     {
-        return !string.IsNullOrWhiteSpace(name) && _itemPairs.TryGetValue(name, out Item value) ? value : null;
+        if (!string.IsNullOrWhiteSpace(name) && _itemPairs.TryGetValue(name, out Item value))
+        {
+            return value;
+        }
+
+        Debug.LogError($"Предмет не зарегистрирован: {name}", this);
+        return null;
     }
 }
