@@ -64,7 +64,7 @@ public class PlayerMovementController : MonoBehaviour
 
     public void Move(Vector2 direction)
     {
-        if (!CanMove)
+        if (!CanMove && direction != Vector2.zero)
         {
             return;
         }

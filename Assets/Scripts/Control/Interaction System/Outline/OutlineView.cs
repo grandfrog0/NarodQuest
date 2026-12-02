@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using Zenject;
 
@@ -49,7 +50,9 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
     private bool _isForced;
 
     private Transform _parent;
-    private bool _isAnimationPlaying = false;
+    [SerializeField] private bool _isAnimationPlaying = false;
+
+    private Coroutine _triggerRoutine;
 
     private void Initialize(OutlineData data, Transform parent)
     {
@@ -68,17 +71,26 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
         transform.localScale = _data.OutlineSize;
 
         _isForced = false;
+        _isAnimationPlaying = false;
     }
 
     public void Interact()
     {
+        Debug.Log($"[{GetInstanceID()}] Try interact: {_isAnimationPlaying}, state: {State}", this);
+
+        if (_isAnimationPlaying)
+        {
+            OnAnimationFinished();
+        }
+
         SetDynamic(true);
 
         _parent = transform.parent;
         transform.SetParent(null);
 
         _isAnimationPlaying = true;
-        _animator.Play("trigger");
+        Debug.Log($"[{GetInstanceID()}] start animation 'Trigger'. Waiting to the end (event in animation)", this);
+        PlayTrigger();
     }
 
     public void SetForced(bool value)
@@ -89,20 +101,30 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
 
     public void OnAnimationFinished()
     {
+        Debug.Log($"[{GetInstanceID()}] ANIMATION FINISHED. IS PLAYING: {_isAnimationPlaying}", this);
+
+        if (!_isAnimationPlaying)
+        {
+            return;
+        }
+
         _isAnimationPlaying = false;
 
         if (_parent != null)
         {
+            Debug.Log("Animation Finished 1");
             transform.SetParent(_parent);
             transform.localPosition = _data.OutlineOffset;
-            _animator.Play("pulse");
+            PlayDefault();
         }
 
+        Debug.Log($"[{GetInstanceID()}] Обновляем состояние до " + State, this);
         State = State;
     }
 
     public void Dispose()
     {
+        Debug.LogWarning($"[{GetInstanceID()}] Try to dispose. {_isAnimationPlaying}", this);
         if (_isAnimationPlaying)
         {
             _parent = null;
@@ -137,12 +159,49 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
         }
     }
 
+    private void PlayTrigger()
+    {
+        if (_triggerRoutine != null)
+        {
+            StopCoroutine(_triggerRoutine);
+            OnAnimationFinished();
+        }
+
+        _triggerRoutine = StartCoroutine(TriggerAnimationRoutine());
+    }
+
+    private void PlayDefault()
+    {
+        if (_triggerRoutine != null)
+        {
+            StopCoroutine(_triggerRoutine);
+            OnAnimationFinished();
+
+            _triggerRoutine = null;
+        }
+
+        _animator.Play("pulse");
+    }
+
+    private IEnumerator TriggerAnimationRoutine()
+    {
+        _animator.Play("trigger");
+
+        yield return new WaitForSeconds(0.4f);
+
+        OnAnimationFinished();
+
+        _triggerRoutine = null;
+    }
+
     public void OnSpawned(OutlineData data, Transform parent, IMemoryPool pool)
     {
         _pool = pool;
 
         gameObject.SetActive(true);
         Initialize(data, parent);
+
+        Debug.Log($"[{GetInstanceID()}] Spawned.", this);
     }
 
     public void OnDespawned()
@@ -151,6 +210,8 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
         transform.parent = null;
 
         gameObject.SetActive(false);
+
+        Debug.Log($"[{GetInstanceID()}] Despawned.", this);
     }
 
     public class Factory : PlaceholderFactory<OutlineData, Transform, OutlineView> { }

@@ -5,7 +5,7 @@ using UnityEngine.Events;
 public abstract class InteractableObject : MonoBehaviour, IOutlineContainer
 {
     public event EventHandler<InteractionData> OnInteract;
-    public UnityEvent<bool> OnActiveChanged { get; } = new();
+    public UnityEvent<InteractableObject, bool> OnActiveChanged { get; } = new();
 
     public virtual bool IsActive
     {
@@ -13,7 +13,7 @@ public abstract class InteractableObject : MonoBehaviour, IOutlineContainer
         set
         {
             _isActive = value;
-            OnActiveChanged.Invoke(value);
+            OnActiveChanged.Invoke(this, value);
         }
     }
     [SerializeField] private OutlineConfig _outline;

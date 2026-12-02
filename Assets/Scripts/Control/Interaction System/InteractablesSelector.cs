@@ -7,14 +7,15 @@ using Zenject;
 
 public class InteractablesSelector : MonoBehaviour
 {
+    public event Action OnTargetsChanged;
+
     [SerializeField] private LayerMask _selectMask;
     private OutlineController _outlineController;
     private CircleCollider2D _collider;
 
     private HashSet<InteractableObject> _interactables;
-    private Dictionary<InteractableObject, UnityAction<bool>> _activeListeners;
 
-    public IEnumerable<InteractableObject> Targets => _interactables;
+    public IEnumerable<InteractableObject> Targets => _interactables.Where(x => x.IsActive);
 
     [Inject]
     private void Construct(OutlineController outlineController)
@@ -26,7 +27,24 @@ public class InteractablesSelector : MonoBehaviour
     {
         _collider = GetComponent<CircleCollider2D>();
         _interactables = new();
-        _activeListeners = new();
+    }
+
+    private void AddInteractable(InteractableObject interactable)
+    {
+        if (_interactables.Add(interactable))
+        {
+            OnTargetsChanged?.Invoke();
+            interactable.OnActiveChanged.AddListener(OnInteractableActiveChanged);
+        }
+    }
+
+    private void RemoveInteractable(InteractableObject interactable)
+    {
+        if (_interactables.Remove(interactable))
+        {
+            OnTargetsChanged?.Invoke();
+            interactable.OnActiveChanged.RemoveListener(OnInteractableActiveChanged);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -36,10 +54,7 @@ public class InteractablesSelector : MonoBehaviour
             if (!_interactables.Any(x => x.gameObject == collision.gameObject))
             {
                 InteractableObject target = collision.GetComponent<InteractableObject>();
-                if (target.IsActive)
-                {
-                    AddTarget(target);
-                }
+                AddTarget(target);
             }
         }
     }
@@ -63,12 +78,7 @@ public class InteractablesSelector : MonoBehaviour
             return;
         }
 
-        UnityAction<bool> activeListener = x => OnActiveChanged(target, x);
-
-        _activeListeners[target] = activeListener;
-        target.OnActiveChanged.AddListener(activeListener);
-
-        _interactables.Add(target);
+        AddInteractable(target);
         _outlineController.AddTarget(target);
     }
 
@@ -79,25 +89,22 @@ public class InteractablesSelector : MonoBehaviour
             return;
         }
 
-        target.OnActiveChanged.RemoveListener(_activeListeners[target]);
-        _activeListeners.Remove(target);
-
-        _interactables.Remove(target);
+        RemoveInteractable(target);
         _outlineController.RemoveTarget(target);
     }
 
-    private void OnActiveChanged(InteractableObject target, bool value)
+    private void OnInteractableActiveChanged(InteractableObject interactable, bool value)
     {
-        if (!value)
+        Debug.Log($"({GetInstanceID()}) Interactable active changed: {value}", interactable);
+        if (value)
         {
-            RemoveTarget(target);
+            _outlineController.AddTarget(interactable);
         }
         else
         {
-            if (Vector3.Distance(transform.position, target.transform.position) <= _collider.radius)
-            {
-                AddTarget(target);
-            }
+            _outlineController.RemoveTarget(interactable);
         }
+
+        OnTargetsChanged?.Invoke();
     }
 }

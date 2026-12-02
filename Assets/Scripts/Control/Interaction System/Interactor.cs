@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,7 +8,7 @@ public class Interactor : MonoBehaviour
 {
     [SerializeField] private InteractionPointViewer _interactionPointViewer;
     [SerializeField] private float _selectionDistanceMultiplier = 3f;
-
+    [SerializeField] private float _interactionCooldown = 0.1f;
 
     private InteractablesSelector _interactablesSelector;
     private OutlineController _outlineController;
@@ -38,19 +39,23 @@ public class Interactor : MonoBehaviour
             }
         }
     }
-    private Vector3 _interactionPoint;
+
+    private Vector3 InteractionPoint => _interactablesSelector.transform.position + Offset * _selectionDistanceMultiplier;
+    private Vector3 Offset { get; set; }
 
     private HashSet<Blocker> _blockers = new();
     public bool CanInteract => _blockers.Count == 0;
 
     private HashSet<IJoystickInput> _inputs = new();
 
+    private float _lastInteractionTime;
+
     [Inject]
     private void Construct(
-        JoystickController interactJoystick, 
-        InputSystemManager inputSystemManager, 
-        InteractablesSelector interactableSelector, 
-        OutlineController outlineController, 
+        JoystickController interactJoystick,
+        InputSystemManager inputSystemManager,
+        InteractablesSelector interactableSelector,
+        OutlineController outlineController,
         BringableObjectController bringableController,
         InventoryData inventory,
         InventoryManager inventoryManager)
@@ -69,32 +74,36 @@ public class Interactor : MonoBehaviour
 
     private void Start()
     {
+        Subscribe();
+    }
+
+    private void Subscribe()
+    {
         foreach (IJoystickInput input in _inputs)
         {
-            Subscribe(input);
+            input.OnDragging += OnPointerMove;
+            input.OnDragStart += OnPointerDragStart;
+            input.OnCancelled += OnPointerCancelled;
+            input.OnPerformed += OnPointerPerformed;
+            input.OnClick += OnPointerClick;
         }
     }
 
-    private void Subscribe(IJoystickInput input)
+    private void Unsubscribe()
     {
-        input.OnDragging += OnPointerMove;
-        input.OnDragStart += OnPointerDragStart;
-        input.OnCancelled += OnPointerCancelled;
-        input.OnPerformed += OnPointerPerformed;
-        input.OnClick += OnPointerClick;
-    }
-
-    private void Unsubscribe(IJoystickInput input)
-    {
-        input.OnDragging -= OnPointerMove;
-        input.OnDragStart -= OnPointerDragStart;
-        input.OnCancelled -= OnPointerCancelled;
-        input.OnPerformed -= OnPointerPerformed;
-        input.OnClick -= OnPointerClick;
+        foreach (IJoystickInput input in _inputs)
+        {
+            input.OnDragging -= OnPointerMove;
+            input.OnDragStart -= OnPointerDragStart;
+            input.OnCancelled -= OnPointerCancelled;
+            input.OnPerformed -= OnPointerPerformed;
+            input.OnClick -= OnPointerClick;
+        }
     }
 
     private void Update()
     {
+        _interactionPointViewer.transform.position = InteractionPoint;
         HandleNearest();
     }
 
@@ -102,7 +111,7 @@ public class Interactor : MonoBehaviour
     {
         _blockers.Add(blocker);
     }
-    
+
     public void RemoveBlocker(Blocker blocker)
     {
         _blockers.Remove(blocker);
@@ -127,8 +136,7 @@ public class Interactor : MonoBehaviour
     {
         if (CanInteract)
         {
-            _interactionPoint = _interactablesSelector.transform.position + (Vector3)direction * _selectionDistanceMultiplier;
-            _interactionPointViewer.transform.position = _interactionPoint;
+            Offset = direction;
         }
     }
 
@@ -142,8 +150,7 @@ public class Interactor : MonoBehaviour
             TryInteract();
         }
 
-
-        _interactionPoint = _interactablesSelector.transform.position;
+        Offset = Vector2.zero;
         _interactionPointViewer.gameObject.SetActive(false);
     }
 
@@ -154,7 +161,7 @@ public class Interactor : MonoBehaviour
     {
         if (CanInteract)
         {
-            _interactionPoint = _interactablesSelector.transform.position;
+            Offset = Vector2.zero;
             TryInteract();
         }
         _interactionPointViewer.gameObject.SetActive(false);
@@ -167,7 +174,7 @@ public class Interactor : MonoBehaviour
     {
         Target = null;
 
-        _interactionPoint = _interactablesSelector.transform.position;
+        Offset = Vector2.zero;
         _interactionPointViewer.gameObject.SetActive(false);
     }
 
@@ -178,18 +185,25 @@ public class Interactor : MonoBehaviour
             return;
         }
 
-        Target = _interactablesSelector.Targets.OrderBy(x => Vector2.Distance(_interactionPoint, x.transform.position)).FirstOrDefault();
+        Vector3 interactionPoint = InteractionPoint;
+
+        Target = _interactablesSelector.Targets.OrderBy(x => Vector2.Distance(interactionPoint, x.transform.position)).FirstOrDefault();
 
         if (_bringableObjectController.Current != null)
         {
             Target = null;
-            _interactionPointViewer.SetPlaceCorrect(_bringableObjectController.IsCorrectPlace(_interactionPoint));
+            _interactionPointViewer.SetPlaceCorrect(_bringableObjectController.IsCorrectPlace(interactionPoint));
         }
     }
 
     private bool TryInteract()
     {
         if (!CanInteract)
+        {
+            return false;
+        }
+
+        if (Time.time < _lastInteractionTime + _interactionCooldown)
         {
             return false;
         }
@@ -204,7 +218,7 @@ public class Interactor : MonoBehaviour
             _outlineController.OnBeforeTargetInteracting(Target);
 
             Target.Interact(new InteractionData(
-                point: _interactionPoint,
+                point: InteractionPoint,
                 player: gameObject,
                 inventory: _inventory,
                 inventoryManager: _inventoryManager,
@@ -213,7 +227,7 @@ public class Interactor : MonoBehaviour
 
             if (Target is TakeableObject takeable)
             {
-                ItemSurface surface = _bringableObjectController.GetSurface(_interactionPoint);
+                ItemSurface surface = _bringableObjectController.GetSurface(InteractionPoint);
 
                 if (surface != null)
                 {
@@ -228,12 +242,8 @@ public class Interactor : MonoBehaviour
                 }
             }
 
-            if (Target.IsActive == false)
-            {
-                _interactablesSelector.RemoveTarget(Target);
-            }
-
             Target = null;
+            _lastInteractionTime = Time.time;
 
             return true;
         }
@@ -243,9 +253,6 @@ public class Interactor : MonoBehaviour
 
     private void OnDestroy()
     {
-        foreach (IJoystickInput input in _inputs)
-        {
-            Unsubscribe(input);
-        }
+        Unsubscribe();
     }
 }

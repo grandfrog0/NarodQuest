@@ -104,8 +104,8 @@ public class MoleHole : InteractableObject, IMoleHole
     {
         _animator.SetTrigger("Whack");
 
-        IsActive = false;
         OnWhacked?.Invoke(this, EventArgs.Empty);
+        IsActive = false;
     }
 
     protected override void HandleInteraction(InteractionData data)

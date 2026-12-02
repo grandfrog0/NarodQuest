@@ -16,5 +16,6 @@ MonoBehaviour:
   _conditions: []
   _steps:
   - {fileID: 11400000, guid: fa33c46bd710afc4bb67e6980f225a6f, type: 2}
+  - {fileID: 11400000, guid: 8ee2e3d13dea9394f99e8956f43761fc, type: 2}
   _rewards:
   - {fileID: 11400000, guid: 07465a10915fe49449aa0d087e3a128e, type: 2}

@@ -15,6 +15,20 @@ public class TaggedObjectsContainer
 
     public T Get<T>(string tag) where T : Component
     {
-        return _taggedObjects.FirstOrDefault(x => x.Tag == tag)?.GetComponent<T>();
+        TaggedObject taggedObject = _taggedObjects.FirstOrDefault(x => x.Tag == tag);
+
+        if (taggedObject == null)
+        {
+            Debug.LogError($"Объект с тегом {tag} не зарегистрирован.");
+            return null;
+        }
+
+        if (!taggedObject.TryGetComponent(out T t))
+        {
+            Debug.LogError($"На объекте {taggedObject} с тегом {tag} отсутствует компонент типа {typeof(T)}.");
+            return null;
+        }
+
+        return t;
     }
 }
