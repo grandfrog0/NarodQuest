@@ -9,9 +9,9 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
 {
     public event Action<PlayerBringable> OnDrag;
     public event Action<PlayerBringable> OnDrop;
+    public event Action<ItemSurface> OnSurfaceChanged;
 
     private Collider2D _collider;
-    private Transform _defaultParent;
 
     [SerializeField] private bool _isActive = true;
     public bool IsActive
@@ -32,6 +32,8 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
         }
     }
 
+    public ItemSurface Surface { get; private set; }
+
     public bool IsDropped => Parent == null;
     public ILocationRelative Parent { get; private set; }
     public Location Location => Parent != null ? Parent.Location : _ownLocation;
@@ -50,7 +52,6 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
     private void Awake()
     {
         _collider = GetComponent<Collider2D>();
-        _defaultParent = transform.parent;
     }
 
     public void Initialize(Location location)
@@ -73,7 +74,7 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
 
     public void Drop(Vector3 dropPosition)
     {
-        transform.SetParent(_defaultParent);
+        transform.SetParent(null);
 
         _ownLocation = Parent.Location;
         Parent = null;
@@ -90,8 +91,16 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
         OnDrop?.Invoke(this);
     }
 
-    public void SetParent(Transform parent)
+    public void SetSurface(ItemSurface surface, Transform parent)
     {
+        Surface = surface;
         transform.SetParent(parent);
+        OnSurfaceChanged?.Invoke(Surface);
+    }
+
+    public void ResetSurface()
+    {
+        Surface = null;
+        OnSurfaceChanged?.Invoke(Surface);
     }
 }

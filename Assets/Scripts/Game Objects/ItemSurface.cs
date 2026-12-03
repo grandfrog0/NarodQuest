@@ -34,13 +34,14 @@ public class ItemSurface : MonoBehaviour, IDescriptable
             return false;
         }
 
-        item.SetParent(_itemsParent);
+        item.SetSurface(this, _itemsParent);
         _items.Add(item);
         return true;
     }
 
     public bool Bring(IItem item)
     {
+        item.ResetSurface();
         return _items.Remove(item);
     }
 

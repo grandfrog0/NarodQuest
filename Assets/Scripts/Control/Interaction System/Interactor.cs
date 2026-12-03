@@ -62,7 +62,7 @@ public class Interactor : MonoBehaviour
     {
         _inputs.Clear();
         _inputs.Add(interactJoystick);
-        _inputs.Add(inputSystemManager);
+        //_inputs.Add(inputSystemManager);
 
         _interactablesSelector = interactableSelector;
         _outlineController = outlineController;
@@ -124,6 +124,7 @@ public class Interactor : MonoBehaviour
     {
         if (CanInteract)
         {
+            Debug.Log("BEGIN");
             _interactionPointViewer.gameObject.SetActive(true);
         }
     }
@@ -150,6 +151,7 @@ public class Interactor : MonoBehaviour
             TryInteract();
         }
 
+            Debug.Log("PERFORM");
         Offset = Vector2.zero;
         _interactionPointViewer.gameObject.SetActive(false);
     }
@@ -164,6 +166,7 @@ public class Interactor : MonoBehaviour
             Offset = Vector2.zero;
             TryInteract();
         }
+            Debug.Log("CLICK");
         _interactionPointViewer.gameObject.SetActive(false);
     }
 
@@ -175,6 +178,7 @@ public class Interactor : MonoBehaviour
         Target = null;
 
         Offset = Vector2.zero;
+            Debug.Log("CANCEL");
         _interactionPointViewer.gameObject.SetActive(false);
     }
 

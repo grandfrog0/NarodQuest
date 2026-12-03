@@ -14,7 +14,8 @@ public class CowData : MonoBehaviour
     public float StartMoveTime { get; set; } = 1f;
     public float MoveSpeed { get; set; }
     public Vector2 MoveDirection { get; set; }
-    public Vector3 Scale { get; set; } = Vector3.one;
+    public Vector3 Scale { get; set; }
+    public bool IsActive { get; set; } = true;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {

@@ -61,8 +61,6 @@ public class NPC : InteractableObject, IDescriptable
                 _dialog = _dialogsContainer.GetById(int.Parse(tags[0]));
             }
             IsActive = IsActive;
-
-            Debug.Log(IsActive, this);
         }
     }
 }

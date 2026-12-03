@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -11,12 +12,19 @@ public class CowsController : MonoBehaviour
     [SerializeField] private float _stepMagnitude;
     [SerializeField] private CowData[] _cows;
 
+    private void Awake()
+    {
+        foreach (CowData cow in _cows)
+        {
+            cow.Scale = cow.Model.localScale;
+        }
+    }
+
     private void Start()
     {
         foreach (CowData cow in _cows)
         {
             cow.OnCollisionEnter += OnCowCollisionEnter;
-
             cow.StayTime = Random.Range(_stayTimeRange.x, _stayTimeRange.y);
         }
     }
@@ -25,6 +33,12 @@ public class CowsController : MonoBehaviour
     {
         foreach (CowData cow in _cows)
         {
+            if (!cow.IsActive)
+            {
+                cow.Rigidbody.linearVelocity = Vector2.zero;
+                continue;
+            }
+
             switch (cow.MoveTime)
             {
                 case <= 0:
@@ -76,7 +90,7 @@ public class CowsController : MonoBehaviour
     {
         if (Random.Range(0, 100) < 25)
         {
-            cow.MoveTime = 0.001f;
+            cow.MoveTime = Time.fixedDeltaTime;
         }
     }
 

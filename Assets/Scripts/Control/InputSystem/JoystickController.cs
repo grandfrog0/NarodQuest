@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
@@ -14,13 +15,43 @@ public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, I
     [SerializeField] float maxDistance;
     [SerializeField] float _cancelDistance = 50f;
 
-    public Vector2 Movement { get; private set; }
+    [SerializeField] private RectTransform _background;
+    [SerializeField] private RectTransform _handle;
 
-    private RectTransform _joystick;
+    [SerializeField] private Image _handleImage;
+    [SerializeField] private Color _untouchedHandleColor;
+    [SerializeField] private Color _touchedHandleColor;
+
     private Vector2 _startPosition;
     private float _widthAnchor;
 
     private bool _isCancelled;
+    private bool _isDragging;
+
+    public Vector2 Movement { get; private set; }
+    private bool IsDragging
+    {
+        get => _isDragging;
+        set
+        {
+            if (_isDragging == value)
+            {
+                return;
+            }
+
+            _isDragging = value;
+
+            if (_isDragging)
+            {
+                _handleImage.color = _touchedHandleColor;
+                OnDragStart?.Invoke();
+            }
+            else
+            {
+                _handleImage.color = _untouchedHandleColor;
+            }
+        }
+    }
 
     private void Awake()
     {
@@ -29,9 +60,9 @@ public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, I
 
     private void Initialize()
     {
-        _joystick = GetComponent<RectTransform>();
-        _startPosition = _joystick.anchoredPosition;
+        _startPosition = GetComponent<RectTransform>().anchoredPosition;
         _widthAnchor = xInverse ? Screen.width : 0f;
+        _handleImage.color = _untouchedHandleColor;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -44,9 +75,7 @@ public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, I
         Vector2 direction = targetPosition - _startPosition;
         direction.Normalize();
 
-        direction = Vector2.ClampMagnitude(direction, 1 / maxDistance);
-
-        float distance = Vector3.Distance(_startPosition, targetPosition);
+        float distance = Vector2.Distance(_startPosition, targetPosition);
         float clampedDistance = Mathf.Clamp(distance, 0f, maxDistance);
 
         if (clampedDistance < _cancelDistance)
@@ -55,21 +84,28 @@ public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, I
 
             if (!_isCancelled)
             {
-                OnCancelled?.Invoke();
                 _isCancelled = true;
+                IsDragging = false;
+                OnCancelled?.Invoke();
             }
         }
         else
         {
             if (_isCancelled)
             {
-                OnDragStart?.Invoke();
                 _isCancelled = false;
             }
+
+            IsDragging = true;
         }
 
-        Movement = direction * clampedDistance;
-        _joystick.anchoredPosition = _startPosition + Movement * clampedDistance;
+        Movement = direction * clampedDistance / maxDistance;
+        _handle.anchoredPosition = direction * clampedDistance;
+
+        //if (_background.sizeDelta.x / 2 < clampedDistance)
+        //{
+        //    _background.
+        //}
 
         if (!_isCancelled)
         {
@@ -88,8 +124,10 @@ public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, I
 
     private void Clear()
     {
-        _joystick.anchoredPosition = _startPosition;
+        _handle.anchoredPosition = Vector2.zero;
         Movement = Vector2.zero;
+        _isCancelled = false;
+        IsDragging = false;
     }
 
     public void SetActive(bool value)
@@ -107,7 +145,7 @@ public class JoystickController : MonoBehaviour, IJoystickInput, IDragHandler, I
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (!_isCancelled && Vector3.Distance(_startPosition, _joystick.anchoredPosition) < _cancelDistance)
+        if (!_isCancelled && _handle.anchoredPosition.magnitude < _cancelDistance)
         {
             OnClick?.Invoke();
         }

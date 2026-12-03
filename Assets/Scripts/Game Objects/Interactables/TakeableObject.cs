@@ -11,7 +11,15 @@ using Zenject;
 public class TakeableObject : InteractableObject, IDescriptable
 {
     public PlayerBringable Bringable => _bringable;
-    public override bool IsActive { get => _bringable.IsActive; set => _bringable.IsActive = value; }
+    public override bool IsActive
+    { 
+        get => _bringable.IsActive; 
+        set
+        {
+            _bringable.IsActive = value;
+            base.IsActive = value;
+        }
+    }
     public int Id => this.GetId();
 
     private PlayerBringable _bringable;

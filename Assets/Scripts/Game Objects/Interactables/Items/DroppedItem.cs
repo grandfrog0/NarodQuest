@@ -7,12 +7,14 @@ public class DroppedItem : InteractableObject, IItem
 {
     public event EventHandler<ItemCountPair> OnPicked;
     public event EventHandler<ItemCountPair> OnUnpicked;
+    public event Action<ItemSurface> OnSurfaceChanged;
 
     [SerializeField] private SpriteRenderer _renderer;
     [SerializeField] private ItemCountPair _drop;
 
     public bool IsPicked { get; private set; }
     public override bool IsActive { get => base.IsActive && !IsPicked; set => base.IsActive = value; }
+    public ItemSurface Surface { get; private set; }
 
     public int Id => this.GetId();
 
@@ -87,8 +89,16 @@ public class DroppedItem : InteractableObject, IItem
         TryPickUp(data.InventoryManager.Add);
     }
 
-    public void SetParent(Transform parent)
+    public void SetSurface(ItemSurface surface, Transform parent)
     {
+        Surface = surface;
         transform.SetParent(parent);
+        OnSurfaceChanged?.Invoke(Surface);
+    }
+
+    public void ResetSurface()
+    {
+        Surface = null;
+        OnSurfaceChanged?.Invoke(Surface);
     }
 }

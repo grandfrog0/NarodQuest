@@ -98,7 +98,6 @@ public class InteractablesSelector : MonoBehaviour
 
     private void OnInteractableActiveChanged(InteractableObject interactable, bool value)
     {
-        Debug.Log($"({GetInstanceID()}) Interactable active changed: {value}", interactable);
         if (value)
         {
             _outlineController.AddTarget(interactable);

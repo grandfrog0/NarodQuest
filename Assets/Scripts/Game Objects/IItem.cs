@@ -4,6 +4,8 @@ using UnityEngine;
 
 public interface IItem
 {
-    int Id { get; } 
-    void SetParent(Transform parent);
+    event Action<ItemSurface> OnSurfaceChanged;
+    int Id { get; }
+    void SetSurface(ItemSurface surface, Transform parent);
+    void ResetSurface();
 }
