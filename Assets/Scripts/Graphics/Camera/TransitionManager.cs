@@ -8,6 +8,11 @@ public class TransitionManager : MonoBehaviour
     [SerializeField] private Image _fade;
     private Coroutine _coroutine;
 
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
+
     public bool Transition(float seconds = 0.5f, Action onComplete = null)
     {
         if (_coroutine == null)

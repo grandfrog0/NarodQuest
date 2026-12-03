@@ -42,14 +42,9 @@ public class NPC : InteractableObject, IDescriptable
 
     public virtual List<string> GetTags()
     {
-        if (_dialog == null)
-        {
-            return new List<string>();
-        }
-
         return new List<string>()
         {
-            _dialogsContainer.GetId(_dialog).ToString()
+            _dialog != null ? _dialogsContainer.GetId(_dialog).ToString() : "-"
         };
     }
 
@@ -57,7 +52,17 @@ public class NPC : InteractableObject, IDescriptable
     {
         if (tags.Count > 0)
         {
-            _dialog = _dialogsContainer.GetById(int.Parse(tags[0]));
+            if (tags[0] == "-")
+            {
+                _dialog = null;
+            }
+            else
+            {
+                _dialog = _dialogsContainer.GetById(int.Parse(tags[0]));
+            }
+            IsActive = IsActive;
+
+            Debug.Log(IsActive, this);
         }
     }
 }

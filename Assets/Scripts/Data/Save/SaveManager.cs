@@ -12,14 +12,26 @@ public class SaveManager : MonoBehaviour
 
     private StateSaver _stateSaver;
 
+    public bool CanSave { get; set; } = true;
+
     [Inject]
     private void Construct(StateSaver stateSaver)
     {
         _stateSaver = stateSaver;
     }
 
-    public void Save()
+    private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public bool TrySave()
+    {
+        if (!CanSave)
+        {
+            return false;
+        }
+
         try
         {
             PlayerSave playerSave = _stateSaver.CreatePlayerSave();
@@ -38,7 +50,10 @@ public class SaveManager : MonoBehaviour
         catch (Exception ex)
         {
             Debug.LogError($"Ошибка сохранения данных: {ex}");
+            return false;
         }
+
+        return true;
     }
 
     public void Load()

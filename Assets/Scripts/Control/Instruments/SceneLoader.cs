@@ -3,6 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
+    public void Reload()
+    {
+        GoScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
     public void GoScene(int index)
     {
         SceneManager.LoadScene(index);

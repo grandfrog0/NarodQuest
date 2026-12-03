@@ -12,7 +12,7 @@ public class LocatorPositionCalculator
         _defaultLocation = defaultLocation;
     }
 
-    public Vector3 Calculate(Vector3 targetPosition, Location targetLocation = default)
+    public Vector3 Calculate(Vector3 targetPosition, Location targetLocation)
     {
         if (targetLocation == null)
         {

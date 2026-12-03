@@ -1,11 +1,14 @@
+using System;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 using Zenject;
 
+[RequireComponent(typeof(Collider2D))]
 public class PlayerTranslator : MonoBehaviour
 {
     public UnityEvent OnTransitionComplete;
+    public event Action OnTeleported;
 
     [SerializeField] private PlayerTranslator _other;
     [SerializeField] private Vector3 _offset;
@@ -43,11 +46,16 @@ public class PlayerTranslator : MonoBehaviour
         void CompleteTeleport()
         {
             OnTransitionComplete.Invoke();
-
-            Vector3 playerPosition = player.position;
-            player.position = _other.TargetPosition;
-            _playerLocationHandler.Location = _other.Location;
+            TeleportWithoutNotify(player);
+            OnTeleported?.Invoke();
         }
+    }
+
+    public void TeleportWithoutNotify(Transform player)
+    {
+        Vector3 playerPosition = player.position;
+        player.position = _other.TargetPosition;
+        _playerLocationHandler.Location = _other.Location;
     }
 
     private void OnDrawGizmosSelected()

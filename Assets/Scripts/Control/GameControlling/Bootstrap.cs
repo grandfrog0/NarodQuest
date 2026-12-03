@@ -59,6 +59,6 @@ public class Bootstrap : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        _saveManager.Save();
+        _saveManager.TrySave();
     }
 }

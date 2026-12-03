@@ -13,7 +13,7 @@ public abstract class InteractableObject : MonoBehaviour, IOutlineContainer
         set
         {
             _isActive = value;
-            OnActiveChanged.Invoke(this, value);
+            OnActiveChanged.Invoke(this, IsActive);
         }
     }
     [SerializeField] private OutlineConfig _outline;

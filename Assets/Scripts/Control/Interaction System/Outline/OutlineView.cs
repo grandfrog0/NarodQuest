@@ -76,8 +76,6 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
 
     public void Interact()
     {
-        Debug.Log($"[{GetInstanceID()}] Try interact: {_isAnimationPlaying}, state: {State}", this);
-
         if (_isAnimationPlaying)
         {
             OnAnimationFinished();
@@ -89,7 +87,6 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
         transform.SetParent(null);
 
         _isAnimationPlaying = true;
-        Debug.Log($"[{GetInstanceID()}] start animation 'Trigger'. Waiting to the end (event in animation)", this);
         PlayTrigger();
     }
 
@@ -101,8 +98,6 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
 
     public void OnAnimationFinished()
     {
-        Debug.Log($"[{GetInstanceID()}] ANIMATION FINISHED. IS PLAYING: {_isAnimationPlaying}", this);
-
         if (!_isAnimationPlaying)
         {
             return;
@@ -112,19 +107,16 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
 
         if (_parent != null)
         {
-            Debug.Log("Animation Finished 1");
             transform.SetParent(_parent);
             transform.localPosition = _data.OutlineOffset;
             PlayDefault();
         }
 
-        Debug.Log($"[{GetInstanceID()}] Обновляем состояние до " + State, this);
         State = State;
     }
 
     public void Dispose()
     {
-        Debug.LogWarning($"[{GetInstanceID()}] Try to dispose. {_isAnimationPlaying}", this);
         if (_isAnimationPlaying)
         {
             _parent = null;
@@ -132,7 +124,6 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
         }
         else
         {
-            //Destroy(gameObject);
             _pool.Despawn(this);
         }
     }
@@ -200,8 +191,6 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
 
         gameObject.SetActive(true);
         Initialize(data, parent);
-
-        Debug.Log($"[{GetInstanceID()}] Spawned.", this);
     }
 
     public void OnDespawned()
@@ -210,8 +199,6 @@ public class OutlineView : MonoBehaviour, IPoolable<OutlineData, Transform, IMem
         transform.parent = null;
 
         gameObject.SetActive(false);
-
-        Debug.Log($"[{GetInstanceID()}] Despawned.", this);
     }
 
     public class Factory : PlaceholderFactory<OutlineData, Transform, OutlineView> { }

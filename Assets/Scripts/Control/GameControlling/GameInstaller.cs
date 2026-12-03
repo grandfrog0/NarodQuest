@@ -28,6 +28,7 @@ public class GameInstaller : MonoInstaller
     [SerializeField] private PlayerMovementController _playerMove;
     [SerializeField] private InteractablesSelector _interactablesSelector;
     [SerializeField] private Interactor _interactor;
+    [SerializeField] private SceneLoader _sceneLoader;
 
     public override void InstallBindings()
     {
@@ -58,5 +59,6 @@ public class GameInstaller : MonoInstaller
         Container.BindInstance(_playerMove);
         Container.BindInstance(_interactablesSelector);
         Container.BindInstance(_interactor);
+        Container.BindInstance(_sceneLoader);
     }
 }

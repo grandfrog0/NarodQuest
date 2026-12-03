@@ -79,7 +79,10 @@ public class InteractablesSelector : MonoBehaviour
         }
 
         AddInteractable(target);
-        _outlineController.AddTarget(target);
+        if (target.IsActive)
+        {
+            _outlineController.AddTarget(target);
+        }
     }
 
     public void RemoveTarget(InteractableObject target)

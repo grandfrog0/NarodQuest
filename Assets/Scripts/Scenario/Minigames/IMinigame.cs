@@ -4,6 +4,6 @@ using System;
 public interface IMinigame
 {
     event Action OnCompleted;
-    void StartMinigame();
+    bool TryStart();
     void Dispose();
 }
