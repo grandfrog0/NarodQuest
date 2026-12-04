@@ -30,9 +30,12 @@ public class CoveredMoleHoleState : IMoleHoleState
         }
     }
 
-    public void HandleAttack(IDurable weapon)
+    public void HandleAttack(IAttackItem weapon)
     {
-        weapon.Reduce(1);
+        if (weapon is IDurable durable)
+        {
+            durable.Reduce(1);
+        }
     }
 
     private IEnumerator CoverRoutine()

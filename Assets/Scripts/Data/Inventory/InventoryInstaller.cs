@@ -11,6 +11,8 @@ public class InventoryInstaller : MonoInstaller
         Container.Bind<InventoryManager>().AsSingle();
         Container.Bind<InventoryData>().AsSingle();
 
+        Container.BindInterfacesAndSelfTo<Mainhand>().AsSingle();
+
         Container.BindInstance(_inventoryVisualizer);
     }
 }

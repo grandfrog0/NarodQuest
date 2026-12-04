@@ -11,6 +11,7 @@ public class InventoryVisualizer : MonoBehaviour
     [SerializeField] private RectTransform _selectionMark;
     [SerializeField] private SpriteRenderer _selectedRenderer;
     private InventoryManager _inventoryManager;
+    private BringableObjectController _bringableController;
     private List<ItemView> _itemViews = new();
 
     [SerializeField] private bool _isHidden;
@@ -25,15 +26,17 @@ public class InventoryVisualizer : MonoBehaviour
     }
 
     [Inject]
-    private void Construct(InventoryManager inventoryManager)
+    private void Construct(InventoryManager inventoryManager, BringableObjectController bringableController)
     {
         _inventoryManager = inventoryManager;
         _inventoryManager.OnChanged.AddListener(Refresh);
         _inventoryManager.OnSelectionChanged.AddListener(OnSelectionChanged);
+        _bringableController = bringableController;
     }
 
     private void Start()
     {
+        _bringableController.OnCurrentChanged += _inventoryManager.DeselectItem;
         RefreshVisibility();
     }
 
@@ -63,7 +66,12 @@ public class InventoryVisualizer : MonoBehaviour
 
     private void OnItemViewClick(int index)
     {
-        _inventoryManager.SelectItem(index);
+        if (_bringableController.Current != null)
+        {
+            return;
+        }
+
+        _inventoryManager.SwitchItemSelected(index);
     }
 
     public void OnSelectionChanged(int selectedIndex)
@@ -73,7 +81,7 @@ public class InventoryVisualizer : MonoBehaviour
         if (selectedIndex == -1)
         {
             _selectionMark.gameObject.SetActive(false);
-            _selectedRenderer.gameObject.SetActive(false);
+            SetSelectedItem(null);
             return;
         }
 
@@ -82,8 +90,19 @@ public class InventoryVisualizer : MonoBehaviour
         _selectionMark.gameObject.SetActive(true);
         _selectionMark.transform.position = itemView.transform.position;
 
-        _selectedRenderer.gameObject.SetActive(itemView.ItemCountPair.Item != null);
-        _selectedRenderer.sprite = itemView.ItemCountPair.Item.Icon;
+        SetSelectedItem(itemView.ItemCountPair.Item);
+    }
+
+    private void SetSelectedItem(Item item)
+    {
+        if (item == null)
+        {
+            _selectedRenderer.gameObject.SetActive(false);
+            return;
+        }
+
+        _selectedRenderer.gameObject.SetActive(true);
+        _selectedRenderer.sprite = item.Icon;
     }
 
     public void Clear()
@@ -99,5 +118,7 @@ public class InventoryVisualizer : MonoBehaviour
     {
         _inventoryManager.OnChanged.RemoveListener(Refresh);
         _inventoryManager.OnSelectionChanged.RemoveListener(OnSelectionChanged);
+        _bringableController.OnCurrentChanged -= _inventoryManager.DeselectItem;
+
     }
 }

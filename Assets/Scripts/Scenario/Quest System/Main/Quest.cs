@@ -112,8 +112,6 @@ public class Quest : IQuest
         QuestStep step = Info.Steps[CurrentStep];
         step.OnFinish -= OnStepFinish;
 
-        Debug.Log($"Step {CurrentStep} finished");
-
         Next();
     }
 

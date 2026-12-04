@@ -15,6 +15,11 @@ public class InventoryManager
 
     private ItemRegistrator _itemRegistrator;
 
+    public ItemCountPair this[int index]
+    {
+        get => _inventory.Items[index];
+    }
+
     [Inject]
     private void Construct(ItemRegistrator itemRegistrator, InventoryData inventory)
     {
@@ -39,6 +44,22 @@ public class InventoryManager
     {
         _inventory.SelectedIndex = index;
         OnSelectionChanged.Invoke(_inventory.SelectedIndex);
+    }
+
+    public void DeselectItem()
+    {
+        SelectItem(-1);
+    }
+
+    public void SwitchItemSelected(int index)
+    {
+        if (_inventory.SelectedIndex == index || index == -1)
+        {
+            DeselectItem();
+            return;
+        }
+
+        SelectItem(index);
     }
 
     public int GetCount(Item item)
@@ -85,6 +106,7 @@ public class InventoryManager
             OnChanged.Invoke();
         }
     }
+
     public void Remove(Item item)
     {
         if (TryGetPair(item, out ItemCountPair pair))
@@ -93,6 +115,7 @@ public class InventoryManager
             OnChanged.Invoke();
         }
     }
+
     private void RemovePair(ItemCountPair pair)
     {
         _inventory.Items.Remove(pair);

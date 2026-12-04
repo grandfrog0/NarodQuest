@@ -35,7 +35,7 @@ public class MoleMoleHoleState : IMoleHoleState
         }
     }
 
-    public void HandleAttack(IDurable weapon)
+    public void HandleAttack(IAttackItem weapon)
     {
         _moleHole.SetState(_moleHole.WhackedState);
     }

@@ -62,7 +62,7 @@ public class MoleHole : InteractableObject, IMoleHole
         State = state;
     }
 
-    public void HandleAttack(IDurable weapon)
+    public void HandleAttack(IAttackItem weapon)
     {
         try
         {
@@ -110,6 +110,6 @@ public class MoleHole : InteractableObject, IMoleHole
 
     protected override void HandleInteraction(InteractionData data)
     {
-        HandleAttack(data.Inventory.SelectedItem as IDurable);
+        HandleAttack(data.Inventory.SelectedItem as IAttackItem);
     }
 }

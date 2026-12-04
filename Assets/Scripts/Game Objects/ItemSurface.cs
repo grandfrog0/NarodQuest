@@ -9,7 +9,7 @@ public class ItemSurface : MonoBehaviour, IDescriptable
 {
     [SerializeField] private Transform _itemsParent;
     [SerializeField] private List<GameObject> _startItems;
-    private List<IItem> _items = new();
+    private List<IPlaceableItem> _items = new();
 
     private ObjectRegistrator _objectRegistrator;
 
@@ -23,11 +23,11 @@ public class ItemSurface : MonoBehaviour, IDescriptable
     {
         foreach (GameObject item in _startItems)
         {
-            Place(item.GetComponent<IItem>());
+            Place(item.GetComponent<IPlaceableItem>());
         }
     }
 
-    public bool Place(IItem item)
+    public bool Place(IPlaceableItem item)
     {
         if (_items.Contains(item))
         {
@@ -39,7 +39,7 @@ public class ItemSurface : MonoBehaviour, IDescriptable
         return true;
     }
 
-    public bool Bring(IItem item)
+    public bool Bring(IPlaceableItem item)
     {
         item.ResetSurface();
         return _items.Remove(item);
@@ -60,7 +60,7 @@ public class ItemSurface : MonoBehaviour, IDescriptable
                 continue;
             }
 
-            IItem item = _objectRegistrator.Get(itemId)?.GetComponent<IItem>();
+            IPlaceableItem item = _objectRegistrator.Get(itemId)?.GetComponent<IPlaceableItem>();
 
             if (item == null)
             {

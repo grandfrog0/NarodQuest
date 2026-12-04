@@ -1,19 +1,31 @@
 using NUnit.Framework.Constraints;
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class BringableObjectController : MonoBehaviour
 {
+    public event Action OnCurrentChanged;
     public bool HasObject => Current != null;
-    public PlayerBringable Current { get; private set; }
     [SerializeField] private Vector2 _offset = Vector2.down;
     [SerializeField] private float _radius = 0.5f;
     [SerializeField] private LayerMask _obstacleMask;
     private PlayerMovementController _movementController;
     private ILocationRelative _locationRelativePlayer;
     private Vector2 _lastAxis;
+    private PlayerBringable _current;
 
     [SerializeField] private LayerMask _itemSurfaceMask;
+
+    public PlayerBringable Current
+    {
+        get => _current;
+        private set
+        {
+            _current = value;
+            OnCurrentChanged?.Invoke();
+        }
+    }
 
     public void Initialize()
     {

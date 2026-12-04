@@ -2,7 +2,7 @@
 using System;
 using UnityEngine;
 
-public interface IItem
+public interface IPlaceableItem
 {
     event Action<ItemSurface> OnSurfaceChanged;
     int Id { get; }

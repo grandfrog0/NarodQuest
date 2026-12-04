@@ -28,7 +28,7 @@ public class HoleMoleHoleState : IMoleHoleState
         }
     }
 
-    public void HandleAttack(IDurable weapon)
+    public void HandleAttack(IAttackItem weapon)
     {
         return;
     }

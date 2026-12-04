@@ -5,13 +5,14 @@ using UnityEngine;
 /// Объект, который можно тащить и ставить
 /// </summary>
 [RequireComponent(typeof(ItemRenderer))]
-public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
+public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelative, IPlaceableItem
 {
     public event Action<PlayerBringable> OnDrag;
     public event Action<PlayerBringable> OnDrop;
     public event Action<ItemSurface> OnSurfaceChanged;
 
     private Collider2D _collider;
+    private BringableObjectController _bringableController;
 
     [SerializeField] private bool _isActive = true;
     public bool IsActive
@@ -54,9 +55,34 @@ public class PlayerBringable : MonoBehaviour, ILocationRelative, IItem
         _collider = GetComponent<Collider2D>();
     }
 
-    public void Initialize(Location location)
+    public void Initialize(Location location, BringableObjectController bringableController)
     {
         _ownLocation = location;
+        _bringableController = bringableController;
+        Debug.Log(_bringableController, this);
+    }
+
+    public bool CanInteract(InteractionData interactionData, InteractableObject interactableObject)
+    {
+        if (interactableObject is MoleHole)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool HandleInteraction(InteractionData interactionData, InteractableObject interactableObject)
+    {
+        if (CanInteract(interactionData, interactableObject))
+        {
+            interactableObject.Interact(interactionData);
+            return true;
+        }
+
+        Debug.Log(_bringableController, this);
+        _bringableController.SwitchBring(this, interactionData.Point);
+        return false;
     }
 
     public void Drag(Transform currentParent, ILocationRelative parent)

@@ -68,11 +68,15 @@ public class TakeableObject : InteractableObject, IDescriptable
         if (count >= 2)
         {
             transform.position = new Vector3(float.Parse(tags[0]), float.Parse(tags[1]));
+        }
 
-            if (count >= 3)
-            {
-                Bringable.Initialize(_locationsContainer.GetById(tags[2]));
-            }
+        if (count >= 3)
+        {
+            Bringable.Initialize(_locationsContainer.GetById(tags[2]), _bringableController);
+        }
+        else
+        {
+            Bringable.Initialize(default, _bringableController);
         }
     }
 }

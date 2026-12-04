@@ -12,10 +12,11 @@ public class Interactor : MonoBehaviour
 
     private InteractablesSelector _interactablesSelector;
     private OutlineController _outlineController;
-    private BringableObjectController _bringableObjectController;
 
     private InventoryData _inventory;
     private InventoryManager _inventoryManager;
+    private Mainhand _mainhand;
+    private BringableObjectController _bringableController;
 
     private InteractableObject _target;
     public InteractableObject Target
@@ -53,23 +54,23 @@ public class Interactor : MonoBehaviour
     [Inject]
     private void Construct(
         JoystickController interactJoystick,
-        InputSystemManager inputSystemManager,
         InteractablesSelector interactableSelector,
         OutlineController outlineController,
-        BringableObjectController bringableController,
         InventoryData inventory,
-        InventoryManager inventoryManager)
+        InventoryManager inventoryManager,
+        Mainhand mainhand,
+        BringableObjectController bringableController)
     {
         _inputs.Clear();
         _inputs.Add(interactJoystick);
-        //_inputs.Add(inputSystemManager);
 
         _interactablesSelector = interactableSelector;
         _outlineController = outlineController;
-        _bringableObjectController = bringableController;
 
         _inventory = inventory;
         _inventoryManager = inventoryManager;
+        _mainhand = mainhand;
+        _bringableController = bringableController;
     }
 
     private void Start()
@@ -124,7 +125,6 @@ public class Interactor : MonoBehaviour
     {
         if (CanInteract)
         {
-            Debug.Log("BEGIN");
             _interactionPointViewer.gameObject.SetActive(true);
         }
     }
@@ -151,7 +151,6 @@ public class Interactor : MonoBehaviour
             TryInteract();
         }
 
-            Debug.Log("PERFORM");
         Offset = Vector2.zero;
         _interactionPointViewer.gameObject.SetActive(false);
     }
@@ -166,7 +165,6 @@ public class Interactor : MonoBehaviour
             Offset = Vector2.zero;
             TryInteract();
         }
-            Debug.Log("CLICK");
         _interactionPointViewer.gameObject.SetActive(false);
     }
 
@@ -178,7 +176,6 @@ public class Interactor : MonoBehaviour
         Target = null;
 
         Offset = Vector2.zero;
-            Debug.Log("CANCEL");
         _interactionPointViewer.gameObject.SetActive(false);
     }
 
@@ -193,10 +190,9 @@ public class Interactor : MonoBehaviour
 
         Target = _interactablesSelector.Targets.OrderBy(x => Vector2.Distance(interactionPoint, x.transform.position)).FirstOrDefault();
 
-        if (_bringableObjectController.Current != null)
+        if (_bringableController.Current != null)
         {
-            Target = null;
-            _interactionPointViewer.SetPlaceCorrect(_bringableObjectController.IsCorrectPlace(interactionPoint));
+            _interactionPointViewer.SetPlaceCorrect(_bringableController.IsCorrectPlace(interactionPoint));
         }
     }
 
@@ -212,26 +208,32 @@ public class Interactor : MonoBehaviour
             return false;
         }
 
-        if (_bringableObjectController.Current != null)
+        InteractionData interactionData = GetInteractionData();
+
+        if (Target == null)
         {
-            Target = _bringableObjectController.Current.GetComponent<TakeableObject>();
+            if (_mainhand.Current != null)
+            {
+                _mainhand.Current.HandleInteraction(interactionData, null);
+            }
         }
 
         if (Target != null)
         {
             _outlineController.OnBeforeTargetInteracting(Target);
 
-            Target.Interact(new InteractionData(
-                point: InteractionPoint,
-                player: gameObject,
-                inventory: _inventory,
-                inventoryManager: _inventoryManager,
-                bringableController: _bringableObjectController
-            ));
+            if (_mainhand.Current != null)
+            {
+                _mainhand.Current.HandleInteraction(interactionData, Target);
+            }
+            else
+            {
+                Target.Interact(interactionData);
+            }
 
             if (Target is TakeableObject takeable)
             {
-                ItemSurface surface = _bringableObjectController.GetSurface(InteractionPoint);
+                ItemSurface surface = _bringableController.GetSurface(InteractionPoint);
 
                 if (surface != null)
                 {

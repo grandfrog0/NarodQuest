@@ -3,7 +3,7 @@ using UnityEditor.Build;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class DroppedItem : InteractableObject, IItem
+public class DroppedItem : InteractableObject, IPlaceableItem
 {
     public event EventHandler<ItemCountPair> OnPicked;
     public event EventHandler<ItemCountPair> OnUnpicked;
@@ -11,6 +11,7 @@ public class DroppedItem : InteractableObject, IItem
 
     [SerializeField] private SpriteRenderer _renderer;
     [SerializeField] private ItemCountPair _drop;
+    [SerializeField] private bool _changeItemSprite = true;
 
     public bool IsPicked { get; private set; }
     public override bool IsActive { get => base.IsActive && !IsPicked; set => base.IsActive = value; }
@@ -25,7 +26,10 @@ public class DroppedItem : InteractableObject, IItem
             _renderer = GetComponent<SpriteRenderer>();
         }
         
-        _renderer.sprite = item.Item.Icon;
+        if (_changeItemSprite)
+        {
+            _renderer.sprite = item.Item.Icon;
+        }
 
         IsPicked = false;
     }

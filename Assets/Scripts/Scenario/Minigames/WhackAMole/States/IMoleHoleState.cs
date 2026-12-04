@@ -5,5 +5,5 @@ public interface IMoleHoleState
 {
     void Start(IMoleHole moleHole);
     void Finish();
-    void HandleAttack(IDurable weapon);
+    void HandleAttack(IAttackItem weapon);
 }

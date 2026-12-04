@@ -12,7 +12,7 @@ public interface IMoleHole
     IMoleHoleState WhackedState { get; }
 
     void SetState(IMoleHoleState state);
-    void HandleAttack(IDurable weapon);
+    void HandleAttack(IAttackItem weapon);
     void ResetHole();
     void ShowMole();
     void HideMole();

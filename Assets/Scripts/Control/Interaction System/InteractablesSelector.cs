@@ -13,20 +13,33 @@ public class InteractablesSelector : MonoBehaviour
     private OutlineController _outlineController;
     private CircleCollider2D _collider;
 
+    private Mainhand _mainhand;
+
     private HashSet<InteractableObject> _interactables;
 
-    public IEnumerable<InteractableObject> Targets => _interactables.Where(x => x.IsActive);
+    public IEnumerable<InteractableObject> Targets => _interactables.Where(x => IsTargetActive(x));
 
     [Inject]
-    private void Construct(OutlineController outlineController)
+    private void Construct(OutlineController outlineController, Mainhand mainhand)
     {
         _outlineController = outlineController;
+        _mainhand = mainhand;
     }
 
     public void Initialize()
     {
         _collider = GetComponent<CircleCollider2D>();
         _interactables = new();
+    }
+
+    private void OnEnable()
+    {
+        _mainhand.OnCurrentChanged += OnItemChanged;
+    }
+
+    private void OnDisable()
+    {
+        _mainhand.OnCurrentChanged -= OnItemChanged;
     }
 
     private void AddInteractable(InteractableObject interactable)
@@ -79,10 +92,7 @@ public class InteractablesSelector : MonoBehaviour
         }
 
         AddInteractable(target);
-        if (target.IsActive)
-        {
-            _outlineController.AddTarget(target);
-        }
+        TryAddOutline(target);
     }
 
     public void RemoveTarget(InteractableObject target)
@@ -96,11 +106,24 @@ public class InteractablesSelector : MonoBehaviour
         _outlineController.RemoveTarget(target);
     }
 
+    private bool IsTargetActive(InteractableObject target)
+    {
+        return target.IsActive && (_mainhand.Current == null || _mainhand.Current.CanInteract(null, target));
+    }
+
+    private void TryAddOutline(InteractableObject target)
+    {
+        if (IsTargetActive(target))
+        {
+            _outlineController.AddTarget(target);
+        }
+    }
+
     private void OnInteractableActiveChanged(InteractableObject interactable, bool value)
     {
         if (value)
         {
-            _outlineController.AddTarget(interactable);
+            TryAddOutline(interactable);
         }
         else
         {
@@ -108,5 +131,13 @@ public class InteractablesSelector : MonoBehaviour
         }
 
         OnTargetsChanged?.Invoke();
+    }
+
+    private void OnItemChanged(IInteractiveItem item)
+    {
+        foreach (InteractableObject interactable in _interactables)
+        {
+            TryAddOutline(interactable);
+        }
     }
 }
