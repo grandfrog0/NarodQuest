@@ -110,6 +110,6 @@ public class MoleHole : InteractableObject, IMoleHole
 
     protected override void HandleInteraction(InteractionData data)
     {
-        HandleAttack(data.Inventory.SelectedItem as IAttackItem);
+        HandleAttack(data.Mainhand.Current as IAttackItem);
     }
 }

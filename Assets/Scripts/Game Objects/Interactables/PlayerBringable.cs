@@ -5,7 +5,7 @@ using UnityEngine;
 /// Объект, который можно тащить и ставить
 /// </summary>
 [RequireComponent(typeof(ItemRenderer))]
-public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelative, IPlaceableItem
+public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelative, IPlaceableItem, IAttackItem
 {
     public event Action<PlayerBringable> OnDrag;
     public event Action<PlayerBringable> OnDrop;
@@ -41,6 +41,8 @@ public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelativ
 
     public int Id => this.GetId();
 
+    [field: SerializeField] public string Name { get; private set; }
+
     [SerializeField] private Location _ownLocation;
 
     private ItemRenderer _renderer;
@@ -59,7 +61,6 @@ public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelativ
     {
         _ownLocation = location;
         _bringableController = bringableController;
-        Debug.Log(_bringableController, this);
     }
 
     public bool CanInteract(InteractionData interactionData, InteractableObject interactableObject)
@@ -77,10 +78,10 @@ public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelativ
         if (CanInteract(interactionData, interactableObject))
         {
             interactableObject.Interact(interactionData);
+            _bringableController.SwitchBring(this, interactableObject.transform.position);
             return true;
         }
 
-        Debug.Log(_bringableController, this);
         _bringableController.SwitchBring(this, interactionData.Point);
         return false;
     }

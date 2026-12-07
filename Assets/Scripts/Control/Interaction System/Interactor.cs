@@ -257,6 +257,17 @@ public class Interactor : MonoBehaviour
         return false;
     }
 
+    private InteractionData GetInteractionData()
+    {
+        return new InteractionData(
+                point: InteractionPoint,
+                player: gameObject,
+                inventory: _inventory,
+                inventoryManager: _inventoryManager,
+                mainhand: _mainhand
+            );
+    }
+
     private void OnDestroy()
     {
         Unsubscribe();

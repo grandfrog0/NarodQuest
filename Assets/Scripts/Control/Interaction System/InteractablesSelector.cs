@@ -26,10 +26,15 @@ public class InteractablesSelector : MonoBehaviour
         _mainhand = mainhand;
     }
 
-    public void Initialize()
+    private void Awake()
     {
         _collider = GetComponent<CircleCollider2D>();
         _interactables = new();
+    }
+
+    public void Initialize()
+    {
+        
     }
 
     private void OnEnable()
@@ -119,6 +124,18 @@ public class InteractablesSelector : MonoBehaviour
         }
     }
 
+    private void HandleOutline(InteractableObject interactable)
+    {
+        if (IsTargetActive(interactable))
+        {
+            TryAddOutline(interactable);
+        }
+        else
+        {
+            _outlineController.RemoveTarget(interactable);
+        }
+    }
+
     private void OnInteractableActiveChanged(InteractableObject interactable, bool value)
     {
         if (value)
@@ -137,7 +154,7 @@ public class InteractablesSelector : MonoBehaviour
     {
         foreach (InteractableObject interactable in _interactables)
         {
-            TryAddOutline(interactable);
+            HandleOutline(interactable);
         }
     }
 }
