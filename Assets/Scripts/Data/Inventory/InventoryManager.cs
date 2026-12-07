@@ -11,7 +11,8 @@ public class InventoryManager
     public UnityEvent<int> OnSelectionChanged { get; } = new();
     private InventoryData _inventory;
 
-    public bool IsEmpty => _inventory.Items.Count == 0;
+    public bool IsEmpty => Count == 0;
+    public int Count => _inventory.Items.Count;
 
     private ItemRegistrator _itemRegistrator;
 
@@ -104,6 +105,11 @@ public class InventoryManager
                 RemovePair(pair);
             }
             OnChanged.Invoke();
+
+            if (_inventory.SelectedIndex >= Count)
+            {
+                DeselectItem();
+            }
         }
     }
 
@@ -113,6 +119,11 @@ public class InventoryManager
         {
             RemovePair(pair);
             OnChanged.Invoke();
+
+            if (_inventory.SelectedIndex >= Count)
+            {
+                DeselectItem();
+            }
         }
     }
 

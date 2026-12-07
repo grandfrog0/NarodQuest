@@ -25,19 +25,25 @@ public class ShowSelectedItemName : MonoBehaviour
     {
         _startColor = _text.color;
         _endColor = new Color(_startColor.r, _startColor.g, _startColor.b, 0f);
+        _text.color = _endColor;
     }
 
     private void OnItemChanged(IInteractiveItem item)
     {
-        if (item != null)
+        if (item is INamed namedItem)
         {
-            Show(item.Name);
+            Show(namedItem.Name);
         }
     }
 
     private void Show(string itemName)
     {
         _text.text = itemName;
+
+        if (!isActiveAndEnabled)
+        {
+            return;
+        }
 
         if (_showRoutine != null)
         {

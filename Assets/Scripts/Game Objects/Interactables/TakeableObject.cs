@@ -72,11 +72,11 @@ public class TakeableObject : InteractableObject, IDescriptable
 
         if (count >= 3)
         {
-            Bringable.Initialize(_locationsContainer.GetById(tags[2]), _bringableController);
+            Bringable.Initialize(_locationsContainer.GetById(tags[2]));
         }
         else
         {
-            Bringable.Initialize(default, _bringableController);
+            Bringable.Initialize(default);
         }
     }
 }

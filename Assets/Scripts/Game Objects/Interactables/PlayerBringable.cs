@@ -1,11 +1,12 @@
 using System;
 using UnityEngine;
+using Zenject;
 
 /// <summary>
 /// Объект, который можно тащить и ставить
 /// </summary>
 [RequireComponent(typeof(ItemRenderer))]
-public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelative, IPlaceableItem, IAttackItem
+public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelative, IPlaceableItem, IAttackItem, INamed
 {
     public event Action<PlayerBringable> OnDrag;
     public event Action<PlayerBringable> OnDrop;
@@ -52,15 +53,20 @@ public class PlayerBringable : MonoBehaviour, IInteractiveItem, ILocationRelativ
     [SerializeField] private Vector2 _offset;
     public Vector2 GetOffset(Vector2 axis) => _offsetHorizontal * axis.x + _offsetVertical * axis.y + _offset;
 
+    [Inject]
+    private void Construct(BringableObjectController bringableController)
+    {
+        _bringableController = bringableController;
+    }
+
     private void Awake()
     {
         _collider = GetComponent<Collider2D>();
     }
 
-    public void Initialize(Location location, BringableObjectController bringableController)
+    public void Initialize(Location location)
     {
         _ownLocation = location;
-        _bringableController = bringableController;
     }
 
     public bool CanInteract(InteractionData interactionData, InteractableObject interactableObject)

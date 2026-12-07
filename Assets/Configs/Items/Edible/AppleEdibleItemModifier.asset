@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb4327675303d54b83aa4dd8c13c205, type: 3}
+  m_Name: AppleEdibleItemModifier
+  m_EditorClassIdentifier: Assembly-CSharp::EdibleItemModifier
+  _eatingEffectPrefab: {fileID: 4699995079319300083, guid: faf94d596ec1c154db9cd13628600f74, type: 3}

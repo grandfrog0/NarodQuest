@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   Name: Apple
   Icon: {fileID: -1636772680, guid: 087cc3e3ffacdfd4da086072fc12840a, type: 3}
+  _interactionModifiers:
+  - {fileID: 11400000, guid: c77c17aa7ac35cd4687d87d38227ca0a, type: 2}

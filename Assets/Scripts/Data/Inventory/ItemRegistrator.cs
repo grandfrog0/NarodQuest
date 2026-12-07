@@ -15,6 +15,11 @@ public class ItemRegistrator : ScriptableObject
         {
             _itemPairs[item.Name] = item;
         }
+
+        foreach (Item item in _items)
+        {
+            item.Initialize();
+        }
     }
 
     public Item GetByName(string name)

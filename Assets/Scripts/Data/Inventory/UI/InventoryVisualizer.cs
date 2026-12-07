@@ -9,7 +9,7 @@ public class InventoryVisualizer : MonoBehaviour
     [SerializeField] private RectTransform _itemsParent;
     [SerializeField] private ItemView _itemViewPrefab;
     [SerializeField] private RectTransform _selectionMark;
-    [SerializeField] private SpriteRenderer _selectedRenderer;
+    [SerializeField] private SelectedItemViewer _selectedItemViewer;
     private InventoryManager _inventoryManager;
     private BringableObjectController _bringableController;
     private List<ItemView> _itemViews = new();
@@ -97,12 +97,11 @@ public class InventoryVisualizer : MonoBehaviour
     {
         if (item == null)
         {
-            _selectedRenderer.gameObject.SetActive(false);
+            _selectedItemViewer.Clear();
             return;
         }
 
-        _selectedRenderer.gameObject.SetActive(true);
-        _selectedRenderer.sprite = item.Icon;
+        _selectedItemViewer.SetItem(item);
     }
 
     public void Clear()

@@ -23,6 +23,7 @@ public class Mainhand : IInitializable, IDisposable
     }
     private IInteractiveItem _current;
     private bool _isBringable;
+    private int _itemIndex;
 
     [Inject]
     public Mainhand(BringableObjectController bringableObject, InventoryManager inventoryManager)
@@ -35,12 +36,14 @@ public class Mainhand : IInitializable, IDisposable
     {
         _bringableController.OnCurrentChanged += OnCurrentBringableChanged;
         _inventoryManager.OnSelectionChanged.AddListener(OnInventorySelectionChanged);
+        _inventoryManager.OnChanged.AddListener(OnInventoryChanged);
     }
 
     public void Dispose()
     {
         _bringableController.OnCurrentChanged -= OnCurrentBringableChanged;
         _inventoryManager.OnSelectionChanged.RemoveListener(OnInventorySelectionChanged);
+        _inventoryManager.OnChanged.RemoveListener(OnInventoryChanged);
     }
 
     private void OnCurrentBringableChanged()
@@ -58,6 +61,7 @@ public class Mainhand : IInitializable, IDisposable
             return;
         }
 
+        _itemIndex = index;
         Debug.Log(index);
 
         if (index == -1)
@@ -68,5 +72,25 @@ public class Mainhand : IInitializable, IDisposable
 
         ItemCountPair pair = _inventoryManager[index];
         Current = pair.Item as IInteractiveItem;
+    }
+
+    private void OnInventoryChanged()
+    {
+        Debug.Log(_itemIndex);
+
+        if (_isBringable)
+        {
+            return;
+        }
+
+        if (_itemIndex < 0 || _itemIndex >= _inventoryManager.Count)
+        {
+            Current = null;
+            return;
+        }
+
+        Debug.Log(_inventoryManager[_itemIndex]);
+
+        Current = _inventoryManager[_itemIndex].Item as IInteractiveItem;
     }
 }

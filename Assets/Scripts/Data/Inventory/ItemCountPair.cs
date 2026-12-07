@@ -12,4 +12,9 @@ public class ItemCountPair
         Item = item;
         Count = count;
     }
+
+    public override string ToString()
+    {
+        return $"{Item.Name} (x{Count})";
+    }
 }
