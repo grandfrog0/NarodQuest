@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using Zenject;
@@ -5,6 +6,8 @@ using Zenject;
 [RequireComponent(typeof(Minigame))]
 public class MinigameTransitionController : MonoBehaviour
 {
+    public event Action OnCompleted;
+
     [SerializeField] private PlayerTranslator _enter;
     [SerializeField] private PlayerTranslator _exit;
     private Minigame _minigame;
@@ -41,9 +44,9 @@ public class MinigameTransitionController : MonoBehaviour
     /// </summary>
     private void OnMinigameCompleted()
     {
-        StartCoroutine(OnCompleted());
+        StartCoroutine(OnCompletedRoutine());
 
-        IEnumerator OnCompleted()
+        IEnumerator OnCompletedRoutine()
         {
             yield return new WaitForSeconds(2f);
 
@@ -59,6 +62,8 @@ public class MinigameTransitionController : MonoBehaviour
 
                 // 4. Сохранение данных
                 _saveManager.TrySave();
+
+                OnCompleted?.Invoke();
             });
         }
     }

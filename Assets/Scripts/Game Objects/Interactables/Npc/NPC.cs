@@ -33,10 +33,10 @@ public class NPC : InteractableObject, IDescriptable
 
         void OnDialogEnd()
         {
-            _dialog = null;
-
             _dialogManager.OnDialogComplete.RemoveListener(OnDialogEnd);
             OnDialogComplete?.Invoke();
+
+            _dialog = null;
         }
     }
 

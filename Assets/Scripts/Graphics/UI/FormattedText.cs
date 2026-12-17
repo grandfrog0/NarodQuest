@@ -40,4 +40,9 @@ public class FormattedText : MonoBehaviour
     {
         Text.text = string.Format(_format, values);
     }
+
+    private void OnValidate()
+    {
+        Text.text = _format;
+    }
 }

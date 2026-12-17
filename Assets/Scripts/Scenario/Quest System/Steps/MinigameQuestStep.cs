@@ -6,6 +6,8 @@ public class MinigameQuestStep : RequireTargetQuestStep<Minigame>
     // TODO: если пройдено - засчитать
     // TODO: показать подсказку ко входу игры
 
+    private MinigameTransitionController _minigameTransitionController;
+
     public override void Start()
     {
         if (Target.IsCompleted)
@@ -13,7 +15,17 @@ public class MinigameQuestStep : RequireTargetQuestStep<Minigame>
             Finish();
         }
 
-        Target.OnCompleted += OnMinigameCompleted;
+        _minigameTransitionController = Target.GetComponent<MinigameTransitionController>();
+
+        if (_minigameTransitionController != null)
+        {
+            _minigameTransitionController.OnCompleted += OnMinigameCompleted;
+        }
+        else
+        {
+            Target.OnCompleted += OnMinigameCompleted;
+        }
+
         HintService.Mark(Target.gameObject);
     }
 
@@ -29,7 +41,15 @@ public class MinigameQuestStep : RequireTargetQuestStep<Minigame>
 
     protected override void HandleFinish()
     {
-        Target.OnCompleted -= OnMinigameCompleted;
+        if (_minigameTransitionController != null)
+        {
+            _minigameTransitionController.OnCompleted -= OnMinigameCompleted;
+        }
+        else
+        {
+            Target.OnCompleted -= OnMinigameCompleted;
+        }
+
         HintService.Unmark(Target.gameObject);
     }
 }
